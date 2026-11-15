@@ -1,0 +1,47 @@
+# Dashboard phân tích đánh giá trực tuyến – khách sạn Đà Nẵng
+
+```
+mis-prj/
+├── data/
+│   ├── places/                         # danh sách cơ sở lưu trú (Apify compass/crawler-google-places)
+│   │   ├── danang_places_run1_2.json   # đã gộp + bỏ trùng lần chạy 1 và 2 (1.700 cơ sở)
+│   │   └── raw/                        # dữ liệu thô từng lần chạy
+│   │       ├── places_run1_2026-10-28.json
+│   │       └── places_run3_2026-11-15.json
+│   ├── reviews/                        # review thô (Apify compass/google-maps-reviews-scraper, Agoda, Traveloka)
+│   ├── processed/                      # do notebook sinh ra
+│   │   ├── reviews_clean.csv           #   review tiếng Việt đã làm sạch (notebook 03)
+│   │   └── clauses.csv                 #   vế + khía cạnh (notebook 04)
+│   └── annotation/                     # gán nhãn tay – FILE NGƯỜI GÁN SỬA, đừng chạy lại notebook 05 đè lên
+│       ├── annotation_guideline.md     #   hướng dẫn gán nhãn
+│       ├── dev_set.xlsx                #   463 vế – nhãn GỢI Ý bởi Claude, cần người duyệt (cột nguon_nhan)
+│       ├── test_set.xlsx               #   999 vế – NGƯỜI gán, sau khi chốt hướng dẫn
+│       ├── test_overlap_annotator2.xlsx#   194 vế – người gán thứ 2 (tính kappa)
+│       ├── review_split.csv            #   review nào thuộc bộ nào – ĐÓNG BĂNG, đừng xóa sau khi đã gán
+│       ├── split.csv                   #   vế nào thuộc bộ nào
+│       └── backup/                     #   bản sao file nhãn trước mỗi lần chuyển nhãn
+├── notebooks/
+│   ├── 01_preprocess_sampling.ipynb    # gộp, làm sạch, khung mẫu, chọn mẫu phân tầng
+│   ├── 02_check_google_reviews.ipynb   # kiểm tra review Google đã đủ chưa, tạo file chạy bù
+│   ├── 03_clean_reviews.ipynb          # làm sạch, lọc review tiếng Việt
+│   ├── 04_aspect_clauses.ipynb         # tách vế, gán khía cạnh bằng từ điển
+│   └── 05_annotation_sets.ipynb        # tạo bộ dev/test để gán nhãn tay
+└── output/
+    ├── apify/                          # đầu vào để crawl review
+    │   ├── apify_input_test.json       #   chạy thử 3 cơ sở
+    │   ├── apify_input.json            #   chạy chính thức 142 cơ sở × 100 review
+    │   ├── apify_input_resume.json     #   chạy bù các cơ sở còn thiếu (notebook 02 tạo)
+    │   ├── place_ids.txt
+    │   └── urls.txt
+    ├── sample/                         # khung mẫu, mẫu, bảng tóm tắt theo tầng
+    │   ├── hotel_sample.csv            #   mẫu gốc (notebook 01)
+    │   ├── hotel_sample_final.csv      #   mẫu sau thay thế – DÙNG CHO CÁC BƯỚC SAU (notebook 02)
+    │   └── replacements.csv            #   nhật ký thay thế cơ sở (đưa vào báo cáo)
+    └── figures/                        # biểu đồ cho báo cáo
+```
+
+## Quy ước đặt tên
+- Dữ liệu thô tải từ Apify: `<nguồn>_<lần chạy hoặc nội dung>_<YYYY-MM-DD>.json`,
+  ví dụ `data/reviews/google_reviews_2026-11-16.json`.
+- Notebook đánh số theo thứ tự chạy: `01_…`, `02_…`.
+- Thư mục `output/` do notebook tự sinh ra, có thể xóa và chạy lại notebook để tạo lại.

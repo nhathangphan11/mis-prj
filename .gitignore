@@ -1,0 +1,15 @@
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*:Zone.Identifier
+
+# File tạm Excel khi đang mở
+~$*.xlsx
