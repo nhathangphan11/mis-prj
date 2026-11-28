@@ -7,11 +7,13 @@ Tạo **bộ dữ liệu gán tay** cho 3 việc:
 - **test** (kiểm tra): đánh giá khách quan, **chỉ dùng một lần** để so sánh các phương pháp.
 
 Vì vậy:
-- **Bộ dev được gán sẵn bằng LLM (Claude), người gán bắt buộc duyệt lại từng dòng.** Bộ dev chỉ dùng để tinh chỉnh hướng dẫn và từ điển, không dùng để báo cáo kết quả cuối, nên chấp nhận nhãn gợi ý để tiết kiệm công. Quy trình duyệt:
-  - Đọc từng cặp, giữ hoặc sửa `nhan_cam_xuc` và `khia_canh_thieu` theo hướng dẫn này. Lý do LLM chọn nhãn nằm ở cột `ghi_chu`.
+- **Bộ dev và bộ train được gán sẵn bằng LLM (Claude), người gán duyệt lại.** Hai bộ này dùng để tinh chỉnh hướng dẫn, từ điển và huấn luyện mô hình, không dùng để báo cáo kết quả cuối, nên chấp nhận nhãn gợi ý để tiết kiệm công. Quy trình duyệt:
+  - **Bộ dev (~580 cặp): duyệt toàn bộ.** Đọc từng cặp, giữ hoặc sửa `nhan_cam_xuc` và `khia_canh_thieu` theo hướng dẫn này. Lý do LLM chọn nhãn nằm ở cột `ghi_chu`.
+  - **Bộ train (~3.170 cặp): duyệt tối thiểu các dòng có `ghi_chu`** (ca phân vân, mức "Rất", "Sai khía cạnh") **và một mẫu ngẫu nhiên khoảng 300 dòng còn lại**. Tỷ lệ phải sửa trên mẫu ngẫu nhiên là ước lượng tỷ lệ lỗi của nhãn train; nếu > 10% thì nên duyệt toàn bộ.
   - Duyệt xong dòng nào thì đổi `nguon_nhan` từ "Claude – chưa duyệt" thành **"Claude – đã duyệt"** (giữ nguyên nhãn) hoặc **"Người gán – đã sửa"** (có sửa nhãn).
   - Tỷ lệ dòng phải sửa được ghi lại và nêu trong báo cáo, như một thước đo độ tin cậy của nhãn gợi ý.
-- **Bộ train và bộ test: không dùng mô hình, LLM hay công cụ tự động** để gán hoặc gợi ý nhãn. Nếu nhãn train/test do máy gợi ý, phương pháp được đánh giá sẽ học lại chính lỗi của máy đó, và kết quả trên test (nhất là của phương pháp dựa trên LLM) sẽ tốt hơn thực tế.
+  - **Lưu ý khi báo cáo:** mô hình học trên bộ train do LLM gán sẽ học theo cách gán nhãn của LLM (*silver labels*). Nếu một trong các phương pháp được so sánh cũng dùng LLM, cần nêu rõ điều này như một hạn chế.
+- **Bộ test: không dùng mô hình, LLM hay công cụ tự động** để gán hoặc gợi ý nhãn. Nếu nhãn test do máy gợi ý, kết quả đánh giá (nhất là của phương pháp dựa trên LLM) sẽ tốt hơn thực tế.
 - Kết quả trên bộ dev **không** được dùng để so sánh các phương pháp – chỉ bộ test (người gán hoàn toàn) mới dùng cho mục đích đó.
 - Gán **độc lập**: không xem kết quả của phương pháp tự động, không bàn nhãn với người gán thứ hai trước khi xong.
 
@@ -95,7 +97,7 @@ Vế chỉ khen/chê tổng thể ("tuyệt vời", "sẽ quay lại") là khía
 ## 5. Quy trình
 1. **Duyệt bộ dev** (đã có nhãn gợi ý của LLM, xem mục 1) trước. Gặp ca khó thì ghi chú.
 2. **Rà soát** các ca có ghi chú. Nếu cần quy ước mới thì **bổ sung vào mục 3.3** của hướng dẫn này, kèm ngày sửa.
-3. **Chốt hướng dẫn**, rồi mới gán **bộ train** và **bộ test**. Trong lúc gán **không sửa hướng dẫn**.
+3. **Chốt hướng dẫn**, rồi **duyệt bộ train** (nhãn gợi ý của LLM) và **gán tay bộ test**. Trong lúc gán test **không sửa hướng dẫn**.
 4. **Người thứ hai** gán độc lập file `test_overlap_annotator2.xlsx` (một phần của bộ test). Đo đồng thuận bằng:
    - **Cohen's kappa có trọng số (bậc hai)** trên 5 mức: thang có thứ tự, nên lệch "Tích cực" ↔ "Rất tích cực" bị phạt nhẹ hơn lệch "Tích cực" ↔ "Tiêu cực".
    - **Cohen's kappa thường** sau khi gộp về 3 mức (tích cực / trung tính / tiêu cực), để so với các nghiên cứu dùng 3 mức.
@@ -108,6 +110,7 @@ Vế chỉ khen/chê tổng thể ("tuyệt vời", "sẽ quay lại") là khía
 - Lưu đúng tên file, định dạng `.xlsx`.
 
 ## Lịch sử sửa đổi
+- 2026-11-28: bộ train cũng được gán sẵn bằng LLM (duyệt các dòng có ghi chú và một mẫu ngẫu nhiên); bộ test vẫn gán tay hoàn toàn.
 - 2026-11-28: bộ dev được gán sẵn bằng LLM và bắt buộc người duyệt; bộ train và test vẫn gán tay hoàn toàn. Sửa từ điển khía cạnh theo lỗi "Sai khía cạnh" phát hiện trên bộ dev (notebook 04, lần sửa 3).
 - 2026-11-28: thêm khía cạnh thứ 8 **Không gian/Cảnh quan** (kiểm chứng bằng tần suất từ, notebook 04 mục 5); "view biển" tính là Phòng, không phải Vị trí.
 - 2026-11-28: chuyển sang thang **5 mức**, gán theo **cặp (vế, khía cạnh)**, thêm nhãn **Sai khía cạnh**, cột `khia_canh_thieu` thay cho `khia_canh_dung`, thêm bộ **train**. Nhãn 3 mức cũ của bộ dev được lưu ở `backup/`, không chuyển sang (khác thang đo).
