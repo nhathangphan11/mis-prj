@@ -13,3 +13,7 @@ Thumbs.db
 
 # File tạm Excel khi đang mở
 ~$*.xlsx
+
+# Mô hình: đệm nhúng PhoBERT và trọng số (lớn, tạo lại được)
+output/models/cache/
+output/models/*.pt
