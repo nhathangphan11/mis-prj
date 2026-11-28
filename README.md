@@ -12,20 +12,21 @@ mis-prj/
 │   ├── processed/                      # do notebook sinh ra
 │   │   ├── reviews_clean.csv           #   review tiếng Việt đã làm sạch (notebook 03)
 │   │   └── clauses.csv                 #   vế + khía cạnh (notebook 04)
-│   └── annotation/                     # gán nhãn tay – FILE NGƯỜI GÁN SỬA, đừng chạy lại notebook 05 đè lên
-│       ├── annotation_guideline.md     #   hướng dẫn gán nhãn
-│       ├── dev_set.xlsx                #   463 vế – nhãn GỢI Ý bởi Claude, cần người duyệt (cột nguon_nhan)
-│       ├── test_set.xlsx               #   999 vế – NGƯỜI gán, sau khi chốt hướng dẫn
-│       ├── test_overlap_annotator2.xlsx#   194 vế – người gán thứ 2 (tính kappa)
+│   └── annotation/                     # gán nhãn tay theo cặp (vế, khía cạnh), thang 5 mức – FILE NGƯỜI GÁN SỬA
+│       ├── annotation_guideline.md     #   hướng dẫn gán nhãn 5 mức
+│       ├── train_set.xlsx              #   3.016 cặp – bộ huấn luyện
+│       ├── dev_set.xlsx                #   563 cặp – gán trước để chốt hướng dẫn
+│       ├── test_set.xlsx               #   1.230 cặp – NGƯỜI gán, sau khi chốt hướng dẫn
+│       ├── test_overlap_annotator2.xlsx#   232 cặp – người gán thứ 2 (tính kappa)
 │       ├── review_split.csv            #   review nào thuộc bộ nào – ĐÓNG BĂNG, đừng xóa sau khi đã gán
-│       ├── split.csv                   #   vế nào thuộc bộ nào
+│       ├── split.csv                   #   cặp (vế, khía cạnh) nào thuộc bộ nào
 │       └── backup/                     #   bản sao file nhãn trước mỗi lần chuyển nhãn
 ├── notebooks/
 │   ├── 01_preprocess_sampling.ipynb    # gộp, làm sạch, khung mẫu, chọn mẫu phân tầng
 │   ├── 02_check_google_reviews.ipynb   # kiểm tra review Google đã đủ chưa, tạo file chạy bù
 │   ├── 03_clean_reviews.ipynb          # làm sạch, lọc review tiếng Việt
-│   ├── 04_aspect_clauses.ipynb         # tách vế, gán khía cạnh bằng từ điển
-│   └── 05_annotation_sets.ipynb        # tạo bộ dev/test để gán nhãn tay
+│   ├── 04_aspect_clauses.ipynb         # tách vế, gán khía cạnh bằng từ điển, kiểm chứng từ điển bằng tần suất từ
+│   └── 05_annotation_sets.ipynb        # tạo bộ train/dev/test (cặp vế–khía cạnh) để gán nhãn tay
 └── output/
     ├── apify/                          # đầu vào để crawl review
     │   ├── apify_input_test.json       #   chạy thử 3 cơ sở
