@@ -1,0 +1,134 @@
+Đọc dữ liệu…
+  train 2173 vế | val 364 vế | dev 477 vế
+  phobert_bilstm       seed 0: macro-F1 0.6320 acc 0.7576 (7 epoch, 33s)
+  phobert_bilstm       seed 1: macro-F1 0.6761 acc 0.8011 (10 epoch, 47s)
+  phobert_bilstm       seed 2: macro-F1 0.6878 acc 0.7898 (15 epoch, 74s)
+  phobert_bilstm       seed 3: macro-F1 0.6821 acc 0.7973 (9 epoch, 41s)
+  phobert_bilstm       seed 4: macro-F1 0.6938 acc 0.7992 (15 epoch, 67s)
+  phobert_cnn_bilstm   seed 0: macro-F1 0.6851 acc 0.8049 (15 epoch, 56s)
+  phobert_cnn_bilstm   seed 1: macro-F1 0.6680 acc 0.7765 (18 epoch, 70s)
+  phobert_cnn_bilstm   seed 2: macro-F1 0.6779 acc 0.8049 (16 epoch, 65s)
+  phobert_cnn_bilstm   seed 3: macro-F1 0.6845 acc 0.7936 (12 epoch, 51s)
+  phobert_cnn_bilstm   seed 4: macro-F1 0.6489 acc 0.7860 (18 epoch, 74s)
+  ac_bilstm            seed 0: macro-F1 0.6555 acc 0.7879 (25 epoch, 285s)
+  ac_bilstm            seed 1: macro-F1 0.6269 acc 0.7784 (25 epoch, 288s)
+  ac_bilstm            seed 2: macro-F1 0.6619 acc 0.7936 (20 epoch, 229s)
+  ac_bilstm            seed 3: macro-F1 0.6431 acc 0.7841 (18 epoch, 208s)
+  ac_bilstm            seed 4: macro-F1 0.5589 acc 0.7462 (10 epoch, 119s)
+  ac_no_cross          seed 0: macro-F1 0.5810 acc 0.7576 (14 epoch, 157s)
+  ac_no_cross          seed 1: macro-F1 0.6390 acc 0.7727 (25 epoch, 274s)
+  ac_no_cross          seed 2: macro-F1 0.6593 acc 0.7860 (25 epoch, 282s)
+  ac_no_cross          seed 3: macro-F1 0.5322 acc 0.7235 (9 epoch, 101s)
+  ac_no_cross          seed 4: macro-F1 0.5503 acc 0.7254 (10 epoch, 114s)
+  ac_no_mha            seed 0: macro-F1 0.6098 acc 0.7614 (10 epoch, 43s)
+  ac_no_mha            seed 1: macro-F1 0.6126 acc 0.7595 (22 epoch, 100s)
+  ac_no_mha            seed 2: macro-F1 0.5326 acc 0.7292 (11 epoch, 49s)
+  ac_no_mha            seed 3: macro-F1 0.5858 acc 0.7348 (12 epoch, 52s)
+  ac_no_mha            seed 4: macro-F1 0.5753 acc 0.7443 (13 epoch, 60s)
+  ac_no_ord            seed 0: macro-F1 0.6459 acc 0.7973 (11 epoch, 127s)
+  ac_no_ord            seed 1: macro-F1 0.6992 acc 0.8106 (20 epoch, 232s)
+  ac_no_ord            seed 2: macro-F1 0.6478 acc 0.7973 (9 epoch, 103s)
+  ac_no_ord            seed 3: macro-F1 0.6962 acc 0.8030 (13 epoch, 154s)
+  ac_no_ord            seed 4: macro-F1 0.7106 acc 0.8049 (10 epoch, 122s)
+  ac_no_gate           seed 0: macro-F1 0.6544 acc 0.7955 (16 epoch, 180s)
+  ac_no_gate           seed 1: macro-F1 0.6647 acc 0.7917 (19 epoch, 211s)
+  ac_no_gate           seed 2: macro-F1 0.6350 acc 0.7765 (22 epoch, 236s)
+  ac_no_gate           seed 3: macro-F1 0.6604 acc 0.7841 (20 epoch, 225s)
+  ac_no_gate           seed 4: macro-F1 0.6162 acc 0.7727 (19 epoch, 213s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8679.34it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9047.47it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Be aware, overflowing tokens are not returned for the setting you have chosen, i.e. sequence pairs with the 'longest_first' truncation strategy. So the returned list will always be empty even if some tokens have been removed.
+    phobert_ft seed 0 epoch 1: val macro-F1 0.2798
+    phobert_ft seed 0 epoch 2: val macro-F1 0.5981
+    phobert_ft seed 0 epoch 3: val macro-F1 0.7772
+    phobert_ft seed 0 epoch 4: val macro-F1 0.7993
+  phobert_ft seed 0: macro-F1 0.7809 acc 0.8561 (546s)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8800.77it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Be aware, overflowing tokens are not returned for the setting you have chosen, i.e. sequence pairs with the 'longest_first' truncation strategy. So the returned list will always be empty even if some tokens have been removed.
+    phobert_ft seed 1 epoch 1: val macro-F1 0.4832
+    phobert_ft seed 1 epoch 2: val macro-F1 0.7703
+    phobert_ft seed 1 epoch 3: val macro-F1 0.7762
+    phobert_ft seed 1 epoch 4: val macro-F1 0.8141
+  phobert_ft seed 1: macro-F1 0.8013 acc 0.8693 (541s)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 7977.35it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.weight   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Be aware, overflowing tokens are not returned for the setting you have chosen, i.e. sequence pairs with the 'longest_first' truncation strategy. So the returned list will always be empty even if some tokens have been removed.
+    phobert_ft seed 2 epoch 1: val macro-F1 0.4710
+    phobert_ft seed 2 epoch 2: val macro-F1 0.7086
+    phobert_ft seed 2 epoch 3: val macro-F1 0.7824
+    phobert_ft seed 2 epoch 4: val macro-F1 0.7615
+  phobert_ft seed 2: macro-F1 0.7694 acc 0.8523 (530s)
+Xong: /home/user/mis-prj/output/models/results_dev.csv

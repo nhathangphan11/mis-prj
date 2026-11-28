@@ -26,7 +26,10 @@ mis-prj/
 │   ├── 02_check_google_reviews.ipynb   # kiểm tra review Google đã đủ chưa, tạo file chạy bù
 │   ├── 03_clean_reviews.ipynb          # làm sạch, lọc review tiếng Việt
 │   ├── 04_aspect_clauses.ipynb         # tách vế, gán khía cạnh bằng từ điển, kiểm chứng từ điển bằng tần suất từ
-│   └── 05_annotation_sets.ipynb        # tạo bộ train/dev/test (cặp vế–khía cạnh) để gán nhãn tay
+│   ├── 05_annotation_sets.ipynb        # tạo bộ train/dev/test (cặp vế–khía cạnh) để gán nhãn tay
+│   └── 07_absa_models.ipynb            # so sánh AC-BiLSTM (theo bài Tran & Tran 2026) với PhoBERT
+├── src/
+│   └── absa_models.py                  # huấn luyện mô hình: python3 src/absa_models.py --eval-set dev|test
 └── output/
     ├── apify/                          # đầu vào để crawl review
     │   ├── apify_input_test.json       #   chạy thử 3 cơ sở
@@ -38,6 +41,7 @@ mis-prj/
     │   ├── hotel_sample.csv            #   mẫu gốc (notebook 01)
     │   ├── hotel_sample_final.csv      #   mẫu sau thay thế – DÙNG CHO CÁC BƯỚC SAU (notebook 02)
     │   └── replacements.csv            #   nhật ký thay thế cơ sở (đưa vào báo cáo)
+    ├── models/                         # kết quả mô hình: results_<bộ>.csv, predictions_<bộ>.csv, log
     └── figures/                        # biểu đồ cho báo cáo
 ```
 
