@@ -1,68 +1,105 @@
-# Hướng dẫn gán nhãn cảm xúc theo vế
+# Hướng dẫn gán nhãn cảm xúc theo cặp (vế, khía cạnh) – thang 5 mức
 
 ## 1. Mục đích
-Tạo **bộ dữ liệu chuẩn (gán tay)** để đánh giá khách quan hai phương pháp gán cảm xúc tự động. Vì vậy:
-- **Không dùng mô hình, LLM hay công cụ tự động** để gán hoặc gợi ý nhãn cho bộ kiểm tra (test).
+Tạo **bộ dữ liệu gán tay** cho 3 việc:
+- **train** (huấn luyện): dạy phương pháp có học (vd tinh chỉnh mô hình ngôn ngữ).
+- **dev** (phát triển): tinh chỉnh hướng dẫn này và cấu hình phương pháp (ngưỡng, prompt, từ điển…).
+- **test** (kiểm tra): đánh giá khách quan, **chỉ dùng một lần** để so sánh các phương pháp.
+
+Vì vậy:
+- **Không dùng mô hình, LLM hay công cụ tự động** để gán hoặc gợi ý nhãn cho bất kỳ bộ nào. Nếu nhãn train/dev do máy gợi ý, phương pháp được đánh giá sẽ học lại chính lỗi của máy đó.
 - Gán **độc lập**: không xem kết quả của phương pháp tự động, không bàn nhãn với người gán thứ hai trước khi xong.
 
-## 2. Đơn vị gán nhãn
-Mỗi dòng là **một vế** (một ý) tách ra từ review. Cột **Ngữ cảnh** hiện cả review, vế đang gán được đánh dấu bằng 【 】.
-- Gán cảm xúc **của chính vế đó**. Chỉ đọc ngữ cảnh để hiểu nghĩa (ví dụ vế "sạch sẽ" đứng sau "phòng"), **không** suy ra từ giọng chung của cả review.
-- File không hiện số sao của review, để nhãn không bị ảnh hưởng bởi số sao.
+## 2. Đơn vị gán nhãn: cặp (vế, khía cạnh)
+Mỗi dòng là **một cặp**: một **vế** (một ý tách ra từ review) và **một khía cạnh** mà từ điển cho là vế đó nhắc tới.
+- Vế nhắc tới 2 khía cạnh thì có **2 dòng**, gán **riêng** cho từng khía cạnh. Ví dụ vế "phòng rộng nhưng hơi bẩn" (nếu chưa tách được):
+  - (vế, **Phòng**) → Tích cực (phòng rộng)
+  - (vế, **Vệ sinh**) → Tiêu cực (hơi bẩn)
+- Câu hỏi khi gán: **"Vế này đánh giá khía cạnh [X] như thế nào?"** Chỉ xét phần nói về khía cạnh X, bỏ qua phần nói về khía cạnh khác.
+- Cột **Ngữ cảnh** hiện cả review, vế đang gán được đánh dấu bằng 【 】. Chỉ đọc ngữ cảnh để hiểu nghĩa (ví dụ vế "sạch sẽ" đứng sau "phòng"), **không** suy ra từ giọng chung của cả review.
+- File không hiện số sao và tên khách sạn, để nhãn không bị ảnh hưởng.
 
 ## 3. Nhãn cảm xúc (cột `nhan_cam_xuc`)
 
+### 3.1 Năm mức cảm xúc
+
+| Nhãn | Điểm | Khi nào | Ví dụ (khía cạnh đang xét) |
+|---|:-:|---|---|
+| **Rất tích cực** | +2 | Khen **mạnh**: có từ nhấn mạnh (*rất, cực kỳ, siêu, quá, vô cùng*), từ mức cao nhất (*tuyệt vời, xuất sắc, hoàn hảo, nhất Đà Nẵng, 10 điểm*), hoặc khen kèm cảm xúc rõ (*rất hài lòng, mê luôn, thích cực*) | "nhân viên **siêu** nhiệt tình" (Nhân viên) · "view **tuyệt đẹp**" (Phòng) · "sạch **không một hạt bụi**" (Vệ sinh) · "giá **quá** rẻ so với chất lượng" (Giá cả) |
+| **Tích cực** | +1 | Khen, hài lòng, nêu ưu điểm **ở mức thường**, không nhấn mạnh | "nhân viên nhiệt tình" · "phòng sạch sẽ" · "gần biển" · "giá hợp lý" · "phòng ổn" · "đồ ăn ngon" |
+| **Trung tính** | 0 | Chỉ kể sự việc, mô tả, không đánh giá; hoặc đánh giá mức "tạm", "bình thường" | "giá 250k" · "phòng ở tầng 3" · "có hồ bơi" · "phòng tạm ổn" · "đồ ăn bình thường" |
+| **Tiêu cực** | −1 | Chê, phàn nàn **ở mức thường hoặc nhẹ**; thiếu sót nhỏ; góp ý cải thiện | "phòng **hơi** nhỏ" · "giá hơi mắc" · "wifi yếu" · "nên thay ga giường mới" · "nhân viên chưa nhiệt tình lắm" |
+| **Rất tiêu cực** | −2 | Chê **mạnh**: có từ nhấn mạnh (*rất, quá, cực kỳ, kinh khủng, tệ hại*), sự cố nghiêm trọng (côn trùng, rệp, mất đồ, mất an toàn, không có nước/điện, bị đuổi, bị lừa), cảm xúc mạnh (*bức xúc, ghê, thất vọng tràn trề*), hoặc cảnh báo người khác | "phòng **bẩn kinh khủng**" · "**gián** bò khắp giường" · "nhân viên **chửi** khách" · "**lừa đảo**, giá khác hoàn toàn lúc đặt" · "mọi người **đừng** đặt" |
+
+### 3.2 Hai nhãn đặc biệt
+
 | Nhãn | Khi nào | Ví dụ |
 |---|---|---|
-| **Tích cực** | Khen, hài lòng, nêu ưu điểm, khuyên nên ở | "nhân viên nhiệt tình" · "giá hợp lý" · "rất gần biển mỹ khê" · "phòng ổn" · "decor cũng rất đẹp" |
-| **Tiêu cực** | Chê, phàn nàn, thất vọng, thiếu thứ cơ bản, đề nghị sửa chữa (ngụ ý đang chưa tốt), mỉa mai | "giá mắc" · "bụi phủ kín từ tủ đến sàn" · "bồn cầu không có nước" · "thang máy xuống cấp cần sửa chữa" · "sạch quá cơ, toàn tóc" |
-| **Trung tính** | Chỉ kể sự việc hoặc mô tả, không đánh giá; mức đánh giá "tạm", "bình thường" | "Giá 250k" · "mình đặt phòng trên agoda" · "phòng ở tầng 3" · "tạm ổn" · "bình thường" |
-| **Bỏ qua** | Vế vô nghĩa hoặc bị cắt cụt, không nói về cơ sở lưu trú (thời tiết, quảng cáo…), viết bằng ngôn ngữ khác | "QUAN" · "due to a busy schedule" · "trời mưa cả tuần" |
+| **Sai khía cạnh** | Vế **không** nói về khía cạnh ở cột `khia_canh` (từ điển gán nhầm) | ("đánh giá 5 sao", **Giá cả**) · ("gần gũi như người nhà", **Vị trí**) · ("view biển đẹp", **Vị trí**) – "biển" ở đây là cảnh nhìn từ phòng, không phải vị trí |
+| **Bỏ qua** | Vế vô nghĩa, bị cắt cụt, không nói về cơ sở lưu trú, hoặc viết bằng ngôn ngữ khác | "QUAN" · "due to a busy schedule" · "trời mưa cả tuần" |
 
-### Các trường hợp khó – quy ước thống nhất
-1. **Mức độ:** "ổn", "ok", "được", "khá tốt" → **Tích cực**. "tạm", "tạm được", "tạm ổn", "bình thường", "cũng được" → **Trung tính**.
-2. **Có / không có tiện ích:**
-   - Nêu có tiện ích mà không đánh giá ("có hồ bơi") → **Trung tính**.
+> Phân biệt: **Sai khía cạnh** = vế có nghĩa nhưng không thuộc khía cạnh đang xét. **Bỏ qua** = cả vế không dùng được, dù xét khía cạnh nào.
+
+### 3.3 Cách chọn mức – quy ước thống nhất
+1. **Ba bước:** (a) vế có nói về khía cạnh X không? Không → *Sai khía cạnh*. (b) Khen, chê hay không đánh giá? → chọn phía. (c) Chỉ khi có **dấu hiệu nhấn mạnh rõ ràng** ở mục 3.1 mới lên mức "Rất".
+2. **Phân vân giữa mức thường và mức "Rất"** → chọn **mức thường** (Tích cực / Tiêu cực) và ghi lý do vào `ghi_chu`. Mức "Rất" phải có căn cứ trên chữ.
+3. **Mức độ từ:**
+   - "ổn", "ok", "được", "khá tốt", "tốt" → **Tích cực**.
+   - "tạm", "tạm được", "tạm ổn", "bình thường", "cũng được" → **Trung tính**.
+   - "rất tốt", "quá đẹp", "tuyệt vời", "xuất sắc", "hoàn hảo" → **Rất tích cực**.
+   - "hơi", "chưa … lắm", "hơi bị", "không được tốt lắm" → **Tiêu cực**.
+   - "rất tệ", "quá tệ", "kinh khủng", "tệ hại", "không thể chấp nhận" → **Rất tiêu cực**.
+4. **Từ nhấn mạnh đứng một mình chưa đủ:** "rất bình thường" vẫn là **Trung tính**; "rất ok" là **Rất tích cực**.
+5. **Có / không có tiện ích:**
+   - Nêu có tiện ích, không đánh giá ("có hồ bơi") → **Trung tính**.
    - Có kèm từ đánh giá ("có hồ bơi rộng, đẹp") → **Tích cực**.
-   - Thiếu thứ đáng lẽ phải có ("không có nước nóng", "không có wifi") → **Tiêu cực**.
-3. **Phủ định:** đọc cả cụm. "không sạch" → Tiêu cực. "không ồn" hoặc "không có gì để chê" → Tích cực.
-4. **Gợi ý, mong muốn:** "nên thay ga giường mới", "mong khách sạn cải thiện wifi" → **Tiêu cực** (ngụ ý hiện tại chưa tốt). "mong có dịp quay lại" → **Tích cực**.
-5. **So sánh, kỳ vọng:** "không giống hình", "không đáng tiền" → Tiêu cực. "đẹp hơn hình", "đáng đồng tiền" → Tích cực.
-6. **Một vế vừa khen vừa chê** (chưa tách được): chọn theo **ý được nhấn mạnh hơn**. Nếu không phân biệt được thì chọn **Tiêu cực** (với người chọn khách sạn, điểm trừ quan trọng hơn) và ghi "lẫn" ở cột ghi chú.
-7. **Kể chuyện có hàm ý:** "mình vào 2 tiếng phải bỏ phòng đi chỗ khác" → **Tiêu cực**, vì hàm ý rất rõ dù không có từ chê.
-8. **Emoji** được tính như từ ngữ: 😍👍 tích cực, 😡👎 tiêu cực.
-9. **Phân vân** giữa hai nhãn: chọn nhãn hợp lý hơn và ghi lý do ngắn vào ghi chú. Không để trống.
+   - Thiếu thứ đáng lẽ phải có ("không có nước nóng") → **Tiêu cực**; thiếu thứ **thiết yếu** làm hỏng kỳ ở ("cả đêm không có nước", "mất điện không ai xử lý") → **Rất tiêu cực**.
+6. **Phủ định:** đọc cả cụm. "không sạch" → Tiêu cực. "không ồn", "không có gì để chê" → Tích cực. "không chê vào đâu được" → Rất tích cực.
+7. **Gợi ý, mong muốn:** "nên thay ga giường mới", "mong cải thiện wifi" → **Tiêu cực** (ngụ ý hiện tại chưa tốt). "mong có dịp quay lại" → **Tích cực** (thường là khía cạnh Chung, không xuất hiện trong file).
+8. **So sánh, kỳ vọng:** "không giống hình", "không đáng tiền" → Tiêu cực; "khác xa hình, như bị lừa" → Rất tiêu cực. "đẹp hơn hình", "đáng đồng tiền" → Tích cực; "đáng từng đồng" → Rất tích cực.
+9. **Một vế vừa khen vừa chê cùng một khía cạnh** ("phòng đẹp nhưng nhỏ" chưa tách được, khía cạnh Phòng): chọn theo **ý được nhấn mạnh hơn**. Không phân biệt được thì chọn **Tiêu cực** (với người chọn khách sạn, điểm trừ quan trọng hơn) và ghi "lẫn" ở `ghi_chu`. Không dùng Trung tính cho trường hợp này.
+10. **Kể chuyện có hàm ý:** "vào 2 tiếng phải bỏ phòng đi chỗ khác" → **Rất tiêu cực** (sự cố khiến phải bỏ đi). "nhân viên chở ra sân bay lúc 4h sáng" → **Tích cực**, hoặc **Rất tích cực** nếu có lời khen kèm theo.
+11. **Mỉa mai:** "sạch quá cơ, toàn tóc" → **Rất tiêu cực** (mỉa mai thường mang cảm xúc mạnh); nếu nhẹ nhàng ("phòng 'rộng' lắm, quay người là chạm tường") → **Tiêu cực**.
+12. **Emoji và dấu câu** được tính như từ ngữ: 😍👍 tích cực, 😡👎 tiêu cực. Nhiều emoji hoặc "!!!" cùng chiều với lời khen/chê có thể nâng lên mức "Rất". Emoji **một mình** không đủ để nâng mức.
+13. **Đề nghị người khác:** "mọi người nên ở" → Tích cực; "nhất định phải ở", "recommend 100%" → Rất tích cực; "mọi người cân nhắc" → Tiêu cực; "tránh xa", "đừng đặt" → Rất tiêu cực.
+14. **Phân vân giữa hai nhãn bất kỳ:** chọn nhãn hợp lý hơn, ghi lý do ngắn vào `ghi_chu`. **Không để trống** `nhan_cam_xuc`.
 
-## 4. Khía cạnh (cột `khia_canh_dung`)
-Cột `khia_canh_tu_dien` là khía cạnh do **từ điển tự động** gán.
-- **Đúng và đủ** → để trống `khia_canh_dung`.
-- **Sai hoặc thiếu** → ghi đầy đủ các khía cạnh đúng, cách nhau bằng `|`, ví dụ `Phòng|Vệ sinh`.
-- Vế không nói về khía cạnh cụ thể nào → ghi `Chung`.
+## 4. Khía cạnh
 
-Danh sách khía cạnh: **Phòng · Vệ sinh · Nhân viên/Dịch vụ · Vị trí · Giá cả · Ăn uống · Tiện ích · Chung**.
+### 4.1 Cột `khia_canh` – khía cạnh đang xét
+Do **từ điển tự động** gán (notebook 04). Không sửa cột này. Nếu từ điển gán nhầm → chọn nhãn **Sai khía cạnh**.
+
+### 4.2 Cột `khia_canh_thieu` – khía cạnh bị bỏ sót
+Nếu vế còn nói về khía cạnh **khác** mà **không có dòng** trong file, ghi tên khía cạnh đó vào `khia_canh_thieu` (nhiều khía cạnh cách nhau bằng `|`, ví dụ `Vệ sinh|Giá cả`). Chỉ cần ghi ở **một** dòng của vế. Cột này dùng để đo độ đầy đủ của từ điển; **không** cần gán cảm xúc cho khía cạnh bị thiếu.
+
+### 4.3 Danh sách khía cạnh
 
 | Khía cạnh | Bao gồm |
 |---|---|
-| Phòng | căn phòng, giường, chăn ga, view, nhà tắm/toilet, điều hòa, độ rộng, độ ồn/yên tĩnh, nội thất |
-| Vệ sinh | độ sạch, mùi, côn trùng, dọn dẹp |
-| Nhân viên/Dịch vụ | thái độ nhân viên/chủ nhà, lễ tân, hỗ trợ, check-in/out, đặt phòng |
-| Vị trí | khoảng cách tới biển/trung tâm/sân bay, đường đi, khu vực xung quanh |
-| Giá cả | giá phòng, phụ phí, đáng tiền hay không |
-| Ăn uống | bữa sáng, nhà hàng, đồ ăn, đồ uống |
-| Tiện ích | hồ bơi, wifi, thang máy, chỗ để xe, đưa đón, giặt ủi, spa, khuôn viên |
+| **Phòng** | căn phòng, giường, chăn ga, view từ phòng, nhà tắm/toilet, điều hòa, nước nóng, độ rộng, độ ồn/yên tĩnh, nội thất, thiết kế, độ thoáng/mát |
+| **Vệ sinh** | độ sạch, mùi, côn trùng, dọn dẹp, gọn gàng |
+| **Nhân viên/Dịch vụ** | thái độ nhân viên/chủ nhà, lễ tân, hỗ trợ, tư vấn, check-in/out, đặt phòng |
+| **Vị trí** | khoảng cách tới biển/trung tâm/sân bay, đường đi, dễ tìm, khu vực xung quanh, hàng quán gần đó |
+| **Giá cả** | giá phòng, phụ phí, đáng tiền hay không |
+| **Ăn uống** | bữa sáng, nhà hàng, đồ ăn, đồ uống của cơ sở |
+| **Tiện ích** | hồ bơi, wifi, thang máy, chỗ để xe, đưa đón, thuê xe, giặt ủi, spa, khuôn viên |
 
-Cột này dùng để **đo độ chính xác của từ điển**. Không cần quá kỹ, nhưng đã thấy sai thì ghi lại.
+Vế chỉ khen/chê tổng thể ("tuyệt vời", "sẽ quay lại") là khía cạnh **Chung**, **không** có trong file gán nhãn.
 
 ## 5. Quy trình
-1. **Gán bộ phát triển (dev)** trước. Gặp ca khó thì ghi chú.
-2. **Rà soát** các ca có ghi chú. Nếu cần quy ước mới thì **bổ sung vào mục 3** của hướng dẫn này, kèm ngày sửa.
-3. **Chốt hướng dẫn**, rồi mới gán **bộ kiểm tra (test)**. Trong lúc gán test **không sửa hướng dẫn**.
-4. **Người thứ hai** gán độc lập file `test_overlap_annotator2.xlsx` (một phần của bộ test). Hai bộ nhãn dùng để tính **Cohen's kappa**, đo mức đồng thuận giữa hai người:
-   - κ ≥ 0,6 là chấp nhận được, κ ≥ 0,8 là rất tốt (Landis & Koch, 1977).
-   - Nếu κ thấp, xem các vế bất đồng để làm rõ hướng dẫn.
-5. Thời gian ước tính: khoảng 5–8 giây/vế, tức khoảng 1,5–2 giờ cho 1.000 vế. Nên chia thành nhiều phiên 30–45 phút để tránh mệt mỏi làm giảm chất lượng nhãn.
+1. **Gán bộ dev** trước. Gặp ca khó thì ghi chú.
+2. **Rà soát** các ca có ghi chú. Nếu cần quy ước mới thì **bổ sung vào mục 3.3** của hướng dẫn này, kèm ngày sửa.
+3. **Chốt hướng dẫn**, rồi mới gán **bộ train** và **bộ test**. Trong lúc gán **không sửa hướng dẫn**.
+4. **Người thứ hai** gán độc lập file `test_overlap_annotator2.xlsx` (một phần của bộ test). Đo đồng thuận bằng:
+   - **Cohen's kappa có trọng số (bậc hai)** trên 5 mức: thang có thứ tự, nên lệch "Tích cực" ↔ "Rất tích cực" bị phạt nhẹ hơn lệch "Tích cực" ↔ "Tiêu cực".
+   - **Cohen's kappa thường** sau khi gộp về 3 mức (tích cực / trung tính / tiêu cực), để so với các nghiên cứu dùng 3 mức.
+   - κ ≥ 0,6 là chấp nhận được, κ ≥ 0,8 là rất tốt (Landis & Koch, 1977). Nếu κ thấp, xem các cặp bất đồng để làm rõ hướng dẫn. Các cặp có nhãn **Sai khía cạnh** hoặc **Bỏ qua** ở một trong hai người được tính riêng (tỷ lệ đồng ý), không đưa vào kappa 5 mức.
+5. Thời gian ước tính: khoảng 6–10 giây/cặp (thang 5 mức cần cân nhắc hơn thang 3 mức), tức khoảng 2–3 giờ cho 1.000 cặp. Nên chia thành nhiều phiên 30–45 phút để tránh mệt mỏi làm giảm chất lượng nhãn.
 
 ## 6. Kỹ thuật
 - Mở file bằng Excel hoặc Google Sheets. Cột `nhan_cam_xuc` có danh sách chọn.
-- **Không** sửa, xóa hay sắp xếp lại các cột `clause_id`, `ve`. Notebook ghép nhãn theo `clause_id` và kiểm tra lại bằng nội dung vế.
+- **Không** sửa, xóa hay sắp xếp lại các cột `pair_id`, `ve`, `khia_canh`. Notebook ghép nhãn theo `pair_id` và kiểm tra lại bằng nội dung vế.
 - Lưu đúng tên file, định dạng `.xlsx`.
+
+## Lịch sử sửa đổi
+- 2026-11-28: chuyển sang thang **5 mức**, gán theo **cặp (vế, khía cạnh)**, thêm nhãn **Sai khía cạnh**, cột `khia_canh_thieu` thay cho `khia_canh_dung`, thêm bộ **train**. Nhãn 3 mức cũ của bộ dev được lưu ở `backup/`, không chuyển sang (khác thang đo).
