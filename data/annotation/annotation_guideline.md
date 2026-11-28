@@ -35,7 +35,7 @@ Mỗi dòng là **một cặp**: một **vế** (một ý tách ra từ review) 
 
 | Nhãn | Khi nào | Ví dụ |
 |---|---|---|
-| **Sai khía cạnh** | Vế **không** nói về khía cạnh ở cột `khia_canh` (từ điển gán nhầm) | ("đánh giá 5 sao", **Giá cả**) · ("gần gũi như người nhà", **Vị trí**) · ("view biển đẹp", **Vị trí**) – "biển" ở đây là cảnh nhìn từ phòng, không phải vị trí |
+| **Sai khía cạnh** | Vế **không** nói về khía cạnh ở cột `khia_canh` (từ điển gán nhầm) | ("nhân viên ăn nói lịch sự", **Ăn uống**) – "ăn nói" không phải đồ ăn · ("biển hiệu khó nhìn", **Vị trí**) · ("chủ yếu khách Tây", **Nhân viên/Dịch vụ**) |
 | **Bỏ qua** | Vế vô nghĩa, bị cắt cụt, không nói về cơ sở lưu trú, hoặc viết bằng ngôn ngữ khác | "QUAN" · "due to a busy schedule" · "trời mưa cả tuần" |
 
 > Phân biệt: **Sai khía cạnh** = vế có nghĩa nhưng không thuộc khía cạnh đang xét. **Bỏ qua** = cả vế không dùng được, dù xét khía cạnh nào.
@@ -72,17 +72,18 @@ Do **từ điển tự động** gán (notebook 04). Không sửa cột này. N�
 ### 4.2 Cột `khia_canh_thieu` – khía cạnh bị bỏ sót
 Nếu vế còn nói về khía cạnh **khác** mà **không có dòng** trong file, ghi tên khía cạnh đó vào `khia_canh_thieu` (nhiều khía cạnh cách nhau bằng `|`, ví dụ `Vệ sinh|Giá cả`). Chỉ cần ghi ở **một** dòng của vế. Cột này dùng để đo độ đầy đủ của từ điển; **không** cần gán cảm xúc cho khía cạnh bị thiếu.
 
-### 4.3 Danh sách khía cạnh
+### 4.3 Danh sách 8 khía cạnh
 
 | Khía cạnh | Bao gồm |
 |---|---|
-| **Phòng** | căn phòng, giường, chăn ga, view từ phòng, nhà tắm/toilet, điều hòa, nước nóng, độ rộng, độ ồn/yên tĩnh, nội thất, thiết kế, độ thoáng/mát |
+| **Phòng** | căn phòng, giường, chăn ga, view từ phòng (kể cả view biển), nhà tắm/toilet, điều hòa, quạt, nước nóng, thiết bị, độ rộng, độ ồn/yên tĩnh, nội thất, thiết kế, độ thoáng/mát, giấc ngủ |
 | **Vệ sinh** | độ sạch, mùi, côn trùng, dọn dẹp, gọn gàng |
 | **Nhân viên/Dịch vụ** | thái độ nhân viên/chủ nhà, lễ tân, hỗ trợ, tư vấn, check-in/out, đặt phòng |
-| **Vị trí** | khoảng cách tới biển/trung tâm/sân bay, đường đi, dễ tìm, khu vực xung quanh, hàng quán gần đó |
+| **Vị trí** | khoảng cách tới biển/trung tâm/sân bay, đường đi, dễ tìm, đi lại/di chuyển, khu vực xung quanh, hàng quán gần đó |
 | **Giá cả** | giá phòng, phụ phí, đáng tiền hay không |
 | **Ăn uống** | bữa sáng, nhà hàng, đồ ăn, đồ uống của cơ sở |
-| **Tiện ích** | hồ bơi, wifi, thang máy, chỗ để xe, đưa đón, thuê xe, giặt ủi, spa, khuôn viên |
+| **Tiện ích** | hồ bơi, wifi, thang máy, chỗ để xe, đưa đón, thuê xe, giặt ủi, spa, gym, khu vui chơi |
+| **Không gian/Cảnh quan** | không gian chung của cơ sở, khuôn viên, sân vườn, cây xanh, cảnh quan/phong cảnh, thiên nhiên, suối, kiến trúc |
 
 Vế chỉ khen/chê tổng thể ("tuyệt vời", "sẽ quay lại") là khía cạnh **Chung**, **không** có trong file gán nhãn.
 
@@ -102,4 +103,5 @@ Vế chỉ khen/chê tổng thể ("tuyệt vời", "sẽ quay lại") là khía
 - Lưu đúng tên file, định dạng `.xlsx`.
 
 ## Lịch sử sửa đổi
+- 2026-11-28: thêm khía cạnh thứ 8 **Không gian/Cảnh quan** (kiểm chứng bằng tần suất từ, notebook 04 mục 5); "view biển" tính là Phòng, không phải Vị trí.
 - 2026-11-28: chuyển sang thang **5 mức**, gán theo **cặp (vế, khía cạnh)**, thêm nhãn **Sai khía cạnh**, cột `khia_canh_thieu` thay cho `khia_canh_dung`, thêm bộ **train**. Nhãn 3 mức cũ của bộ dev được lưu ở `backup/`, không chuyển sang (khác thang đo).
