@@ -14,10 +14,10 @@ mis-prj/
 │   │   └── clauses.csv                 #   vế + khía cạnh (notebook 04)
 │   └── annotation/                     # gán nhãn tay theo cặp (vế, khía cạnh), thang 5 mức – FILE NGƯỜI GÁN SỬA
 │       ├── annotation_guideline.md     #   hướng dẫn gán nhãn 5 mức
-│       ├── train_set.xlsx              #   3.218 cặp – bộ huấn luyện
-│       ├── dev_set.xlsx                #   594 cặp – gán trước để chốt hướng dẫn
-│       ├── test_set.xlsx               #   1.312 cặp – NGƯỜI gán, sau khi chốt hướng dẫn
-│       ├── test_overlap_annotator2.xlsx#   255 cặp – người gán thứ 2 (tính kappa)
+│       ├── train_set.xlsx              #   3.171 cặp – bộ huấn luyện
+│       ├── dev_set.xlsx                #   578 cặp – nhãn gợi ý của LLM, người gán duyệt lại
+│       ├── test_set.xlsx               #   1.288 cặp – NGƯỜI gán, sau khi chốt hướng dẫn
+│       ├── test_overlap_annotator2.xlsx#   249 cặp – người gán thứ 2 (tính kappa)
 │       ├── review_split.csv            #   review nào thuộc bộ nào – ĐÓNG BĂNG, đừng xóa sau khi đã gán
 │       ├── split.csv                   #   cặp (vế, khía cạnh) nào thuộc bộ nào
 │       └── backup/                     #   bản sao file nhãn trước mỗi lần chuyển nhãn
