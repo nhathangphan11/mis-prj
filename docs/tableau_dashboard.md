@@ -17,7 +17,7 @@ Script làm 3 việc:
 | File | Mức chi tiết | Cột chính |
 |---|---|---|
 | `fact_khia_canh.csv` | 1 dòng = 1 cặp (vế, khía cạnh) | `pair_id`, `review_id`, `placeId`, `khia_canh`, `ve`, `nhan` (5 mức), `diem_cam_xuc` (−2…+2), `cuc_tinh` (3 mức), `nguon_nhan`, `do_tin_cay` |
-| `dim_co_so.csv` | 1 dòng = 1 cơ sở (141) | `placeId`, `title`, `phan_khuc`, `khu_vuc`, `phuong`, `hotelStars`, `totalScore`, `reviewsCount`, `trong_so`, `lat`, `lng` |
+| `dim_co_so.csv` | 1 dòng = 1 cơ sở (142) | `placeId`, `title`, `phan_khuc`, `khu_vuc`, `phuong`, `hotelStars`, `totalScore`, `reviewsCount`, `trong_so`, `lat`, `lng` |
 | `dim_review.csv` | 1 dòng = 1 review | `review_id`, `placeId`, `ngay`, `diem` (sao), `text` |
 | `agg_co_so_khia_canh.csv` | cơ sở × khía cạnh (tổng hợp sẵn) | `so_luot_nhac`, `diem_tb`, `ty_le_tich_cuc`, `ty_le_tieu_cuc`, `diem_rong` |
 
