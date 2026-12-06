@@ -111,6 +111,7 @@ Vế chỉ khen/chê tổng thể ("tuyệt vời", "sẽ quay lại") là khía
 - Lưu đúng tên file, định dạng `.xlsx`.
 
 ## Lịch sử sửa đổi
+- 2026-12-06: duyệt bộ train theo mẫu: 506 dòng có ghi chú/ưu tiên + 300 dòng ngẫu nhiên (5 dòng sửa nhãn); các dòng còn lại vẫn là nhãn LLM chưa duyệt.
 - 2026-12-06: người gán duyệt xong bộ dev (6 dòng sửa) và bộ test (26 dòng sửa).
 - 2026-12-06 (sau review bộ test): **góp ý/đề xuất cải thiện → Trung tính** (trước là Tiêu cực), áp dụng lại cho test, dev, train. Tiếng ồn/cách âm vẫn thuộc **Phòng**.
 - 2026-12-06: bộ test được gán sẵn bằng LLM theo yêu cầu (chưa duyệt) – xem lưu ý ở mục 1; cần duyệt toàn bộ trước khi báo cáo.
