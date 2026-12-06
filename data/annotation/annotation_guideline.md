@@ -35,8 +35,8 @@ Mỗi dòng là **một cặp**: một **vế** (một ý tách ra từ review) 
 |---|:-:|---|---|
 | **Rất tích cực** | +2 | Khen **mạnh**: có từ nhấn mạnh (*rất, cực kỳ, siêu, quá, vô cùng*), từ mức cao nhất (*tuyệt vời, xuất sắc, hoàn hảo, nhất Đà Nẵng, 10 điểm*), hoặc khen kèm cảm xúc rõ (*rất hài lòng, mê luôn, thích cực*) | "nhân viên **siêu** nhiệt tình" (Nhân viên) · "view **tuyệt đẹp**" (Phòng) · "sạch **không một hạt bụi**" (Vệ sinh) · "giá **quá** rẻ so với chất lượng" (Giá cả) |
 | **Tích cực** | +1 | Khen, hài lòng, nêu ưu điểm **ở mức thường**, không nhấn mạnh | "nhân viên nhiệt tình" · "phòng sạch sẽ" · "gần biển" · "giá hợp lý" · "phòng ổn" · "đồ ăn ngon" |
-| **Trung tính** | 0 | Chỉ kể sự việc, mô tả, không đánh giá; hoặc đánh giá mức "tạm", "bình thường" | "giá 250k" · "phòng ở tầng 3" · "có hồ bơi" · "phòng tạm ổn" · "đồ ăn bình thường" |
-| **Tiêu cực** | −1 | Chê, phàn nàn **ở mức thường hoặc nhẹ**; thiếu sót nhỏ; góp ý cải thiện | "phòng **hơi** nhỏ" · "giá hơi mắc" · "wifi yếu" · "nên thay ga giường mới" · "nhân viên chưa nhiệt tình lắm" |
+| **Trung tính** | 0 | Chỉ kể sự việc, mô tả, không đánh giá; đánh giá mức "tạm", "bình thường"; hoặc góp ý, đề xuất cải thiện | "giá 250k" · "phòng ở tầng 3" · "có hồ bơi" · "phòng tạm ổn" · "đồ ăn bình thường" |
+| **Tiêu cực** | −1 | Chê, phàn nàn **ở mức thường hoặc nhẹ**; thiếu sót nhỏ | "phòng **hơi** nhỏ" · "giá hơi mắc" · "wifi yếu" · "nhân viên chưa nhiệt tình lắm" |
 | **Rất tiêu cực** | −2 | Chê **mạnh**: có từ nhấn mạnh (*rất, quá, cực kỳ, kinh khủng, tệ hại*), sự cố nghiêm trọng (côn trùng, rệp, mất đồ, mất an toàn, không có nước/điện, bị đuổi, bị lừa), cảm xúc mạnh (*bức xúc, ghê, thất vọng tràn trề*), hoặc cảnh báo người khác | "phòng **bẩn kinh khủng**" · "**gián** bò khắp giường" · "nhân viên **chửi** khách" · "**lừa đảo**, giá khác hoàn toàn lúc đặt" · "mọi người **đừng** đặt" |
 
 ### 3.2 Hai nhãn đặc biệt
@@ -63,7 +63,7 @@ Mỗi dòng là **một cặp**: một **vế** (một ý tách ra từ review) 
    - Có kèm từ đánh giá ("có hồ bơi rộng, đẹp") → **Tích cực**.
    - Thiếu thứ đáng lẽ phải có ("không có nước nóng") → **Tiêu cực**; thiếu thứ **thiết yếu** làm hỏng kỳ ở ("cả đêm không có nước", "mất điện không ai xử lý") → **Rất tiêu cực**.
 6. **Phủ định:** đọc cả cụm. "không sạch" → Tiêu cực. "không ồn", "không có gì để chê" → Tích cực. "không chê vào đâu được" → Rất tích cực.
-7. **Gợi ý, mong muốn:** "nên thay ga giường mới", "mong cải thiện wifi" → **Tiêu cực** (ngụ ý hiện tại chưa tốt). "mong có dịp quay lại" → **Tích cực** (thường là khía cạnh Chung, không xuất hiện trong file).
+7. **Gợi ý, mong muốn, góp ý:** "nên thay ga giường mới", "mong cải thiện wifi", "nếu có thêm quạt thì tốt hơn" → **Trung tính** (chỉ là đề xuất, không trực tiếp chê). Nếu vế **có lời chê rõ** đi kèm ("nền không sạch lắm, mong chủ để ý") thì gán theo lời chê (**Tiêu cực**). "mong có dịp quay lại" → **Tích cực** (thường là khía cạnh Chung, không xuất hiện trong file).
 8. **So sánh, kỳ vọng:** "không giống hình", "không đáng tiền" → Tiêu cực; "khác xa hình, như bị lừa" → Rất tiêu cực. "đẹp hơn hình", "đáng đồng tiền" → Tích cực; "đáng từng đồng" → Rất tích cực.
 9. **Một vế vừa khen vừa chê cùng một khía cạnh** ("phòng đẹp nhưng nhỏ" chưa tách được, khía cạnh Phòng): chọn theo **ý được nhấn mạnh hơn**. Không phân biệt được thì chọn **Tiêu cực** (với người chọn khách sạn, điểm trừ quan trọng hơn) và ghi "lẫn" ở `ghi_chu`. Không dùng Trung tính cho trường hợp này.
 10. **Kể chuyện có hàm ý:** "vào 2 tiếng phải bỏ phòng đi chỗ khác" → **Rất tiêu cực** (sự cố khiến phải bỏ đi). "nhân viên chở ra sân bay lúc 4h sáng" → **Tích cực**, hoặc **Rất tích cực** nếu có lời khen kèm theo.
@@ -111,6 +111,7 @@ Vế chỉ khen/chê tổng thể ("tuyệt vời", "sẽ quay lại") là khía
 - Lưu đúng tên file, định dạng `.xlsx`.
 
 ## Lịch sử sửa đổi
+- 2026-12-06 (sau review bộ test): **góp ý/đề xuất cải thiện → Trung tính** (trước là Tiêu cực), áp dụng lại cho test, dev, train. Tiếng ồn/cách âm vẫn thuộc **Phòng**.
 - 2026-12-06: bộ test được gán sẵn bằng LLM theo yêu cầu (chưa duyệt) – xem lưu ý ở mục 1; cần duyệt toàn bộ trước khi báo cáo.
 - 2026-11-28: bộ train cũng được gán sẵn bằng LLM (duyệt các dòng có ghi chú và một mẫu ngẫu nhiên); bộ test vẫn gán tay hoàn toàn.
 - 2026-11-28: bộ dev được gán sẵn bằng LLM và bắt buộc người duyệt; bộ train và test vẫn gán tay hoàn toàn. Sửa từ điển khía cạnh theo lỗi "Sai khía cạnh" phát hiện trên bộ dev (notebook 04, lần sửa 3).
