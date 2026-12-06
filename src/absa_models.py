@@ -285,7 +285,7 @@ def cap_phobert(mau):
     return out
 
 
-def huan_luyen_phobert_ft(train, val, ev, seed, epochs=4, lr=2e-5, bs=16):
+def huan_luyen_phobert_ft(train, val, ev, seed, epochs=4, lr=2e-5, bs=16, tra_model=False):
     from transformers import AutoModelForSequenceClassification, get_linear_schedule_with_warmup
     tok, _, _ = phobert()
     dat_seed(seed)
@@ -324,6 +324,8 @@ def huan_luyen_phobert_ft(train, val, ev, seed, epochs=4, lr=2e-5, bs=16):
             best, best_ep = f1, ep + 1
             best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
     model.load_state_dict(best_state)
+    if tra_model:
+        return model, best_ep, best
     return pred(te), best_ep, best
 
 
