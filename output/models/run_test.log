@@ -1,108 +1,107 @@
 Đọc dữ liệu…
-  train 2173 vế | val 364 vế | test 1036 vế
+  train 2173 vế | val 364 vế | test 1030 vế
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14619.16it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11849.16it/s]
 [transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base
 Key                       | Status     |  | 
 --------------------------+------------+--+-
-lm_head.bias              | UNEXPECTED |  | 
-lm_head.decoder.weight    | UNEXPECTED |  | 
-lm_head.layer_norm.bias   | UNEXPECTED |  | 
-lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
 lm_head.dense.bias        | UNEXPECTED |  | 
 lm_head.dense.weight      | UNEXPECTED |  | 
-lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-  nhúng PhoBERT 1036 vế (test) trong 11s
   từ vựng BiLSTM: 960 từ
-  bilstm          seed 0: macro-F1 0.6054 acc 0.7812 (7 epoch, 26s)
-  bilstm          seed 1: macro-F1 0.6448 acc 0.7892 (9 epoch, 31s)
-  bilstm          seed 2: macro-F1 0.6711 acc 0.8025 (11 epoch, 38s)
-  bilstm          seed 3: macro-F1 0.6057 acc 0.7848 (14 epoch, 47s)
-  bilstm          seed 4: macro-F1 0.6426 acc 0.7919 (10 epoch, 31s)
-  phobert_bilstm  seed 0: macro-F1 0.6359 acc 0.7883 (7 epoch, 31s)
-  phobert_bilstm  seed 1: macro-F1 0.6888 acc 0.8158 (10 epoch, 47s)
-  phobert_bilstm  seed 2: macro-F1 0.6660 acc 0.7972 (15 epoch, 70s)
-  phobert_bilstm  seed 3: macro-F1 0.7126 acc 0.8326 (9 epoch, 44s)
-  phobert_bilstm  seed 4: macro-F1 0.6687 acc 0.8078 (15 epoch, 71s)
-Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 11650.35it/s]
+  bilstm          seed 0: macro-F1 0.6343 acc 0.7961 (11 epoch, 38s)
+  bilstm          seed 1: macro-F1 0.6323 acc 0.7855 (12 epoch, 41s)
+  bilstm          seed 2: macro-F1 0.6195 acc 0.7863 (9 epoch, 31s)
+  bilstm          seed 3: macro-F1 0.6190 acc 0.7819 (14 epoch, 49s)
+  bilstm          seed 4: macro-F1 0.6389 acc 0.7917 (13 epoch, 47s)
+  phobert_bilstm  seed 0: macro-F1 0.6612 acc 0.8121 (11 epoch, 48s)
+  phobert_bilstm  seed 1: macro-F1 0.6818 acc 0.8183 (14 epoch, 65s)
+  phobert_bilstm  seed 2: macro-F1 0.6635 acc 0.8076 (12 epoch, 56s)
+  phobert_bilstm  seed 3: macro-F1 0.6660 acc 0.8156 (12 epoch, 57s)
+  phobert_bilstm  seed 4: macro-F1 0.6611 acc 0.8023 (12 epoch, 57s)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 13420.14it/s]
 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base
 Key                         | Status     | 
 ----------------------------+------------+-
-roberta.pooler.dense.weight | UNEXPECTED | 
 lm_head.layer_norm.weight   | UNEXPECTED | 
-lm_head.bias                | UNEXPECTED | 
-lm_head.decoder.weight      | UNEXPECTED | 
-lm_head.layer_norm.bias     | UNEXPECTED | 
-lm_head.decoder.bias        | UNEXPECTED | 
 lm_head.dense.bias          | UNEXPECTED | 
 lm_head.dense.weight        | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
 roberta.pooler.dense.bias   | UNEXPECTED | 
-classifier.out_proj.weight  | MISSING    | 
+classifier.dense.weight     | MISSING    | 
 classifier.dense.bias       | MISSING    | 
 classifier.out_proj.bias    | MISSING    | 
-classifier.dense.weight     | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
-    phobert_ft seed 0 epoch 1: val macro-F1 0.2798
-    phobert_ft seed 0 epoch 2: val macro-F1 0.5981
-    phobert_ft seed 0 epoch 3: val macro-F1 0.7772
-    phobert_ft seed 0 epoch 4: val macro-F1 0.7993
-  phobert_ft      seed 0: macro-F1 0.7169 acc 0.8459 (4 epoch, 517s)
-Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10228.62it/s]
+    phobert_ft seed 0 epoch 1: val macro-F1 0.3764
+    phobert_ft seed 0 epoch 2: val macro-F1 0.7844
+    phobert_ft seed 0 epoch 3: val macro-F1 0.7839
+    phobert_ft seed 0 epoch 4: val macro-F1 0.7774
+  phobert_ft      seed 0: macro-F1 0.7186 acc 0.8599 (2 epoch, 542s)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8642.35it/s]
 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base
 Key                         | Status     | 
 ----------------------------+------------+-
-roberta.pooler.dense.weight | UNEXPECTED | 
 lm_head.layer_norm.weight   | UNEXPECTED | 
-lm_head.bias                | UNEXPECTED | 
-lm_head.decoder.weight      | UNEXPECTED | 
-lm_head.layer_norm.bias     | UNEXPECTED | 
-lm_head.decoder.bias        | UNEXPECTED | 
 lm_head.dense.bias          | UNEXPECTED | 
 lm_head.dense.weight        | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
 roberta.pooler.dense.bias   | UNEXPECTED | 
-classifier.out_proj.weight  | MISSING    | 
+classifier.dense.weight     | MISSING    | 
 classifier.dense.bias       | MISSING    | 
 classifier.out_proj.bias    | MISSING    | 
-classifier.dense.weight     | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
-    phobert_ft seed 1 epoch 1: val macro-F1 0.4832
-    phobert_ft seed 1 epoch 2: val macro-F1 0.7703
-    phobert_ft seed 1 epoch 3: val macro-F1 0.7762
-    phobert_ft seed 1 epoch 4: val macro-F1 0.8141
-  phobert_ft      seed 1: macro-F1 0.7271 acc 0.8512 (4 epoch, 520s)
-Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8531.70it/s]
+    phobert_ft seed 1 epoch 1: val macro-F1 0.4158
+    phobert_ft seed 1 epoch 2: val macro-F1 0.6376
+    phobert_ft seed 1 epoch 3: val macro-F1 0.7505
+    phobert_ft seed 1 epoch 4: val macro-F1 0.7811
+  phobert_ft      seed 1: macro-F1 0.7295 acc 0.8555 (4 epoch, 535s)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10425.43it/s]
 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base
 Key                         | Status     | 
 ----------------------------+------------+-
-roberta.pooler.dense.weight | UNEXPECTED | 
 lm_head.layer_norm.weight   | UNEXPECTED | 
-lm_head.bias                | UNEXPECTED | 
-lm_head.decoder.weight      | UNEXPECTED | 
-lm_head.layer_norm.bias     | UNEXPECTED | 
-lm_head.decoder.bias        | UNEXPECTED | 
 lm_head.dense.bias          | UNEXPECTED | 
 lm_head.dense.weight        | UNEXPECTED | 
+lm_head.decoder.bias        | UNEXPECTED | 
+lm_head.decoder.weight      | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
 roberta.pooler.dense.bias   | UNEXPECTED | 
-classifier.out_proj.weight  | MISSING    | 
+classifier.dense.weight     | MISSING    | 
 classifier.dense.bias       | MISSING    | 
 classifier.out_proj.bias    | MISSING    | 
-classifier.dense.weight     | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
-    phobert_ft seed 2 epoch 1: val macro-F1 0.4710
-    phobert_ft seed 2 epoch 2: val macro-F1 0.7086
-    phobert_ft seed 2 epoch 3: val macro-F1 0.7824
-    phobert_ft seed 2 epoch 4: val macro-F1 0.7615
-  phobert_ft      seed 2: macro-F1 0.7412 acc 0.8547 (3 epoch, 531s)
+    phobert_ft seed 2 epoch 1: val macro-F1 0.3258
+    phobert_ft seed 2 epoch 2: val macro-F1 0.5800
+    phobert_ft seed 2 epoch 3: val macro-F1 0.7838
+    phobert_ft seed 2 epoch 4: val macro-F1 0.7974
+  phobert_ft      seed 2: macro-F1 0.7244 acc 0.8484 (4 epoch, 535s)
 Xong: /home/user/mis-prj/output/models/results_test.csv

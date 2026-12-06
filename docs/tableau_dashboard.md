@@ -82,7 +82,7 @@ Thiết lập kiểu dữ liệu:
 
 - **Nguồn nhãn:**
   - Các cặp đã có nhãn dùng nhãn đó (`nguon_nhan` = "Gán nhãn (…)").
-  - Các cặp còn lại là **dự đoán của PhoBERT tinh chỉnh**. Trên bộ test, mô hình này đạt macro-F1 ≈ 0,73 và accuracy ≈ 0,85 (xem notebook 07).
+  - Các cặp còn lại là **dự đoán của PhoBERT tinh chỉnh**. Trên bộ test, mô hình này đạt macro-F1 ≈ 0,72 và accuracy ≈ 0,85 (xem notebook 07).
   - Có thể lọc `nguon_nhan` để so sánh hai nguồn.
 - **Khía cạnh do từ điển gán:** khoảng 11% cặp gán nhầm khía cạnh. Mô hình chỉ đoán cảm xúc, không phát hiện được cặp gán nhầm khía cạnh, nên một phần cặp dự đoán là nhiễu.
 - **Ước lượng toàn thành phố:** dùng `Điểm TB có trọng số` (theo `trong_so` của mẫu phân tầng). Khi so sánh giữa các cơ sở thì dùng chỉ số không trọng số.
