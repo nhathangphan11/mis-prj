@@ -13,7 +13,8 @@ Vì vậy:
   - Duyệt xong dòng nào thì đổi `nguon_nhan` từ "Claude – chưa duyệt" thành **"Claude – đã duyệt"** (giữ nguyên nhãn) hoặc **"Người gán – đã sửa"** (có sửa nhãn).
   - Tỷ lệ dòng phải sửa được ghi lại và nêu trong báo cáo, như một thước đo độ tin cậy của nhãn gợi ý.
   - **Lưu ý khi báo cáo:** mô hình học trên bộ train do LLM gán sẽ học theo cách gán nhãn của LLM (*silver labels*). Nếu một trong các phương pháp được so sánh cũng dùng LLM, cần nêu rõ điều này như một hạn chế.
-- **Bộ test: không dùng mô hình, LLM hay công cụ tự động** để gán hoặc gợi ý nhãn. Nếu nhãn test do máy gợi ý, kết quả đánh giá (nhất là của phương pháp dựa trên LLM) sẽ tốt hơn thực tế.
+- **Bộ test: nguyên tắc là không dùng mô hình, LLM hay công cụ tự động** để gán hoặc gợi ý nhãn. Nếu nhãn test do máy gợi ý, kết quả đánh giá (nhất là của phương pháp dựa trên LLM) sẽ tốt hơn thực tế.
+  - **Hiện trạng (2026-12-06):** theo yêu cầu, bộ test cũng đã được gán sẵn bằng LLM (`nguon_nhan` = "Claude – chưa duyệt"), bản trước khi gán lưu ở `backup/test_set_truoc_gan_claude.xlsx`. Khi đó train và test cùng do một LLM gán, nên kết quả mô hình đo **mức khớp với cách gán của LLM**, chưa phải với người. Để báo cáo, người gán cần **duyệt toàn bộ bộ test** (như bộ dev) rồi chạy lại `python3 src/absa_models.py --eval-set test`; ghi rõ trong báo cáo nếu chưa duyệt.
 - Kết quả trên bộ dev **không** được dùng để so sánh các phương pháp – chỉ bộ test (người gán hoàn toàn) mới dùng cho mục đích đó.
 - Gán **độc lập**: không xem kết quả của phương pháp tự động, không bàn nhãn với người gán thứ hai trước khi xong.
 
@@ -110,6 +111,7 @@ Vế chỉ khen/chê tổng thể ("tuyệt vời", "sẽ quay lại") là khía
 - Lưu đúng tên file, định dạng `.xlsx`.
 
 ## Lịch sử sửa đổi
+- 2026-12-06: bộ test được gán sẵn bằng LLM theo yêu cầu (chưa duyệt) – xem lưu ý ở mục 1; cần duyệt toàn bộ trước khi báo cáo.
 - 2026-11-28: bộ train cũng được gán sẵn bằng LLM (duyệt các dòng có ghi chú và một mẫu ngẫu nhiên); bộ test vẫn gán tay hoàn toàn.
 - 2026-11-28: bộ dev được gán sẵn bằng LLM và bắt buộc người duyệt; bộ train và test vẫn gán tay hoàn toàn. Sửa từ điển khía cạnh theo lỗi "Sai khía cạnh" phát hiện trên bộ dev (notebook 04, lần sửa 3).
 - 2026-11-28: thêm khía cạnh thứ 8 **Không gian/Cảnh quan** (kiểm chứng bằng tần suất từ, notebook 04 mục 5); "view biển" tính là Phòng, không phải Vị trí.
