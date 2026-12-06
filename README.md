@@ -32,11 +32,14 @@ mis-prj/
 │   ├── absa_models.py                  # huấn luyện mô hình: python3 src/absa_models.py --eval-set dev|test
 │   ├── predict_all.py                  # dự đoán toàn bộ cặp → output/tableau/ (dữ liệu dashboard)
 │   └── build_powerbi.py                # tạo dự án Power BI → powerbi/
+├── dashboard/
+│   └── app.py                          # DASHBOARD CHÍNH (Streamlit): streamlit run dashboard/app.py
 ├── docs/
-│   ├── powerbi_dashboard.md            # hướng dẫn mở / chỉnh dashboard Power BI
+│   ├── streamlit_dashboard.md          # hướng dẫn chạy / đưa dashboard Streamlit lên web
+│   ├── powerbi_dashboard.md            # hướng dẫn bản Power BI (phương án thay thế)
 │   └── tableau_dashboard.md            # hướng dẫn dựng dashboard bằng Tableau (phương án thay thế)
 ├── powerbi/
-│   └── DaNang_ABSA.pbip                # dashboard Power BI – mở bằng Power BI Desktop
+│   └── DaNang_ABSA.pbip                # bản Power BI (phương án thay thế, chưa mở thử)
 └── output/
     ├── apify/                          # đầu vào để crawl review
     │   ├── apify_input_test.json       #   chạy thử 3 cơ sở
@@ -49,7 +52,7 @@ mis-prj/
     │   ├── hotel_sample_final.csv      #   mẫu sau thay thế – DÙNG CHO CÁC BƯỚC SAU (notebook 02)
     │   └── replacements.csv            #   nhật ký thay thế cơ sở (đưa vào báo cáo)
     ├── models/                         # kết quả mô hình: results_<bộ>.csv, predictions_<bộ>.csv, log
-    ├── tableau/                        # dữ liệu dashboard (fact + dim CSV) – dùng cho cả Power BI và Tableau
+    ├── tableau/                        # dữ liệu dashboard (fact + dim CSV) – dùng cho Streamlit, Power BI, Tableau
     └── figures/                        # biểu đồ cho báo cáo
 ```
 
