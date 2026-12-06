@@ -1,8 +1,6 @@
 # Dashboard Streamlit – Cảm nhận khách lưu trú Đà Nẵng theo khía cạnh
 
-Ứng dụng web nằm ở `dashboard/app.py`. Dữ liệu lấy từ:
-- `output/tableau/*.csv` – các cặp (vế, khía cạnh) có cảm xúc, thông tin cơ sở và review. Do `src/predict_all.py` tạo.
-- `output/models/results_test.csv` và các hình trong `output/figures/` – kết quả so sánh mô hình.
+Ứng dụng web nằm ở `dashboard/app.py`. Dữ liệu lấy từ `output/tableau/*.csv`: các cặp (vế, khía cạnh) có cảm xúc, thông tin cơ sở và review, do `src/predict_all.py` tạo.
 
 ## 1. Chạy trên máy
 
@@ -41,7 +39,6 @@ Mỗi lần đẩy code hoặc dữ liệu mới lên `main`, app sẽ tự cậ
 | **Phân khúc & khu vực** | Heatmap điểm ròng: phân khúc × khía cạnh và khu vực × khía cạnh. Biểu đồ phân tán điểm Google so với điểm cảm xúc trong review, kèm hệ số tương quan. |
 | **Cơ sở lưu trú** | Bản đồ cơ sở, tô màu theo điểm ròng của khía cạnh đang chọn. Bảng xếp hạng cơ sở. Hồ sơ từng cơ sở: điểm ròng theo khía cạnh so với trung bình phân khúc, các câu khách khen và khách chê. |
 | **Trích dẫn review** | Tìm vế câu theo khía cạnh, nhãn cảm xúc và từ khóa, ví dụ "ồn" hoặc "bữa sáng". |
-| **Mô hình** | Bảng so sánh BiLSTM, PhoBERT + BiLSTM và PhoBERT tinh chỉnh trên bộ test, kèm biểu đồ F1 và ma trận nhầm lẫn. |
 
 ## 4. Chỉ số
 

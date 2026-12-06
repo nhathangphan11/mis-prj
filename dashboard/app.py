@@ -1,7 +1,7 @@
 """Dashboard Streamlit – cảm nhận khách lưu trú Đà Nẵng theo khía cạnh.
 
 Chạy:  streamlit run dashboard/app.py
-Dữ liệu: output/tableau/*.csv (do src/predict_all.py tạo), output/models/results_test.csv.
+Dữ liệu: output/tableau/*.csv (do src/predict_all.py tạo).
 """
 from pathlib import Path
 
@@ -14,7 +14,6 @@ import streamlit.components.v1 as components
 
 GOC = Path(__file__).resolve().parents[1]
 DL = GOC / "output" / "tableau"
-MH = GOC / "output" / "models"
 
 st.set_page_config(page_title="Cảm nhận khách lưu trú Đà Nẵng", page_icon="🏨", layout="wide")
 
@@ -123,8 +122,7 @@ if d.empty:
     st.warning("Không có dữ liệu với bộ lọc hiện tại.")
     st.stop()
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["Tổng quan", "Phân khúc & khu vực", "Cơ sở lưu trú",
-                                        "Trích dẫn review", "Mô hình"])
+tab1, tab2, tab3, tab4 = st.tabs(["Tổng quan", "Phân khúc & khu vực", "Cơ sở lưu trú", "Trích dẫn review"])
 
 # ---------------------------------------------------------------- 1. tổng quan
 with tab1:
@@ -281,24 +279,3 @@ with tab4:
                      "ve": st.column_config.TextColumn("Vế câu", width="large"), "khia_canh": "Khía cạnh",
                      "nhan": "Nhãn", "title": "Cơ sở", "phan_khuc": "Phân khúc",
                      "ngay": st.column_config.DateColumn("Ngày", format="DD/MM/YYYY"), "nguon_nhan": "Nguồn nhãn"})
-
-# ---------------------------------------------------------------- 5. mô hình
-with tab5:
-    st.markdown("So sánh 3 mô hình phân loại cảm xúc 5 mức trên **bộ test** (1.128 cặp, người duyệt nhãn). "
-                "BiLSTM và PhoBERT + BiLSTM chạy 5 seed, PhoBERT tinh chỉnh 3 seed; số liệu là trung bình ± độ lệch chuẩn.")
-    kq = pd.read_csv(MH / "results_test.csv")
-    ten_mh = {"bilstm": "BiLSTM", "phobert_bilstm": "PhoBERT + BiLSTM", "phobert_ft": "PhoBERT tinh chỉnh"}
-    kq["Mô hình"] = kq.model.map(ten_mh)
-    cs = {"macro_f1": "Macro-F1", "acc": "Accuracy", "acc_pm1": "Acc@±1", "mae": "MAE", "macro_f1_3": "F1 3 mức",
-          "giay": "Giây/lần"}
-    g = kq.groupby("Mô hình", sort=False)[list(cs)]
-    tb, lc = g.mean(), g.std()
-    bang = tb.map("{:.3f}".format) + " ± " + lc.map("{:.3f}".format)
-    bang["giay"] = tb.giay.round().astype(int).astype(str)
-    st.dataframe(bang.rename(columns=cs), use_container_width=True)
-    c1, _ = st.columns([3, 2])
-    for cot_, hinh in ((c1, "fig10_model_f1_test.png"), (st, "fig11_confusion_test.png")):
-        if (GOC / "output" / "figures" / hinh).exists():
-            cot_.image(str(GOC / "output" / "figures" / hinh), use_container_width=True)
-    st.caption("PhoBERT tinh chỉnh khác biệt có ý nghĩa so với hai mô hình còn lại ở mọi seed (McNemar, p ≤ 0,0003); "
-               "PhoBERT + BiLSTM hơn BiLSTM chỉ có ý nghĩa ở 1/3 seed. Chi tiết: notebooks/07_absa_models.ipynb.")
