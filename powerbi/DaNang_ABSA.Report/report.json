@@ -1,0 +1,286 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true}}",
+  "layoutOptimization": 0,
+  "filters": "[]",
+  "sections": [
+    {
+      "name": "Trang1",
+      "displayName": "Tổng quan",
+      "displayOption": 1,
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 900,
+          "height": 44,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"width\": 900, \"height\": 44, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"projections\": {}, \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Cảm nhận khách lưu trú Đà Nẵng theo khía cạnh\", \"textStyle\": {\"fontSize\": \"18pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 56,
+          "z": 0,
+          "width": 300,
+          "height": 56,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 56, \"width\": 300, \"height\": 56, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Cơ sở.Phân khúc\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Phân khúc\"}, \"Name\": \"Cơ sở.Phân khúc\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 335,
+          "y": 56,
+          "z": 0,
+          "width": 300,
+          "height": 56,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 56, \"width\": 300, \"height\": 56, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Cơ sở.Khu vực\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Khu vực\"}, \"Name\": \"Cơ sở.Khu vực\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 56,
+          "z": 0,
+          "width": 300,
+          "height": 56,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 56, \"width\": 300, \"height\": 56, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Cảm xúc.Nguồn nhãn\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Nguồn nhãn\"}, \"Name\": \"Cảm xúc.Nguồn nhãn\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 120,
+          "z": 0,
+          "width": 236,
+          "height": 84,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 120, \"width\": 236, \"height\": 84, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Cảm xúc.Số cơ sở\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Số cơ sở\"}, \"Name\": \"Cảm xúc.Số cơ sở\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 271,
+          "y": 120,
+          "z": 0,
+          "width": 236,
+          "height": 84,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 271, \"y\": 120, \"width\": 236, \"height\": 84, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Cảm xúc.Số review\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Số review\"}, \"Name\": \"Cảm xúc.Số review\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 522,
+          "y": 120,
+          "z": 0,
+          "width": 236,
+          "height": 84,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 522, \"y\": 120, \"width\": 236, \"height\": 84, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Cảm xúc.Số lượt nhắc\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Số lượt nhắc\"}, \"Name\": \"Cảm xúc.Số lượt nhắc\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 773,
+          "y": 120,
+          "z": 0,
+          "width": 236,
+          "height": 84,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 773, \"y\": 120, \"width\": 236, \"height\": 84, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Cảm xúc.Điểm ròng\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm ròng\"}, \"Name\": \"Cảm xúc.Điểm ròng\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1024,
+          "y": 120,
+          "z": 0,
+          "width": 236,
+          "height": 84,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1024, \"y\": 120, \"width\": 236, \"height\": 84, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Cảm xúc.Điểm TB có trọng số\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm TB có trọng số\"}, \"Name\": \"Cảm xúc.Điểm TB có trọng số\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 214,
+          "z": 0,
+          "width": 610,
+          "height": 300,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 214, \"width\": 610, \"height\": 300, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Cảm xúc.Khía cạnh\"}], \"Y\": [{\"queryRef\": \"Cảm xúc.Điểm ròng\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Khía cạnh\"}, \"Name\": \"Cảm xúc.Khía cạnh\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm ròng\"}, \"Name\": \"Cảm xúc.Điểm ròng\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm ròng\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Cảm xúc\"}}, \"Property\": \"Màu cột\"}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}]}}], \"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm ròng theo khía cạnh'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 214,
+          "z": 0,
+          "width": 610,
+          "height": 300,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 214, \"width\": 610, \"height\": 300, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"hundredPercentStackedBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Cảm xúc.Khía cạnh\"}], \"Series\": [{\"queryRef\": \"Cảm xúc.Nhãn cảm xúc\"}], \"Y\": [{\"queryRef\": \"Cảm xúc.Số lượt nhắc\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Khía cạnh\"}, \"Name\": \"Cảm xúc.Khía cạnh\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Nhãn cảm xúc\"}, \"Name\": \"Cảm xúc.Nhãn cảm xúc\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Số lượt nhắc\"}, \"Name\": \"Cảm xúc.Số lượt nhắc\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D73027'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Cảm xúc\"}}, \"Property\": \"Nhãn cảm xúc\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Rất tiêu cực'\"}}}}}]}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FC8D59'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Cảm xúc\"}}, \"Property\": \"Nhãn cảm xúc\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Tiêu cực'\"}}}}}]}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#BDBDBD'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Cảm xúc\"}}, \"Property\": \"Nhãn cảm xúc\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Trung tính'\"}}}}}]}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#91CF60'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Cảm xúc\"}}, \"Property\": \"Nhãn cảm xúc\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Tích cực'\"}}}}}]}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1A9850'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Cảm xúc\"}}, \"Property\": \"Nhãn cảm xúc\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Rất tích cực'\"}}}}}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Phân bố 5 mức cảm xúc theo khía cạnh'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 524,
+          "z": 0,
+          "width": 1240,
+          "height": 160,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 524, \"width\": 1240, \"height\": 160, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Review.Năm\"}], \"Y\": [{\"queryRef\": \"Cảm xúc.Điểm ròng\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r\", \"Entity\": \"Review\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Năm\"}, \"Name\": \"Review.Năm\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm ròng\"}, \"Name\": \"Cảm xúc.Điểm ròng\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm ròng theo năm review'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 690,
+          "z": 0,
+          "width": 1240,
+          "height": 26,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 690, \"width\": 1240, \"height\": 26, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"projections\": {}, \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Điểm ròng = %tích cực − %tiêu cực. 69% cặp do PhoBERT tinh chỉnh dự đoán (macro-F1 0,72 trên bộ test), còn lại là nhãn gán tay. Ô trống: ít hơn 5 lượt nhắc.\", \"textStyle\": {\"fontSize\": \"9pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "Trang2",
+      "displayName": "Phân khúc & khu vực",
+      "displayOption": 1,
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 900,
+          "height": 44,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"width\": 900, \"height\": 44, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"projections\": {}, \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"So sánh phân khúc và khu vực\", \"textStyle\": {\"fontSize\": \"18pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 8,
+          "z": 0,
+          "width": 300,
+          "height": 56,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 8, \"width\": 300, \"height\": 56, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Cảm xúc.Nguồn nhãn\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Nguồn nhãn\"}, \"Name\": \"Cảm xúc.Nguồn nhãn\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 0,
+          "width": 760,
+          "height": 300,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"width\": 760, \"height\": 300, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"Cơ sở.Phân khúc\"}], \"Columns\": [{\"queryRef\": \"Cảm xúc.Khía cạnh\"}], \"Values\": [{\"queryRef\": \"Cảm xúc.Điểm ròng (đủ dữ liệu)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Phân khúc\"}, \"Name\": \"Cơ sở.Phân khúc\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Khía cạnh\"}, \"Name\": \"Cảm xúc.Khía cạnh\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm ròng (đủ dữ liệu)\"}, \"Name\": \"Cảm xúc.Điểm ròng (đủ dữ liệu)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"values\": [{\"properties\": {\"backColor\": {\"solid\": {\"color\": {\"expr\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Cảm xúc\"}}, \"Property\": \"Màu ô\"}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}], \"metadata\": \"Cảm xúc.Điểm ròng (đủ dữ liệu)\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm ròng: phân khúc × khía cạnh'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 380,
+          "z": 0,
+          "width": 760,
+          "height": 300,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 380, \"width\": 760, \"height\": 300, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"Cơ sở.Khu vực\"}], \"Columns\": [{\"queryRef\": \"Cảm xúc.Khía cạnh\"}], \"Values\": [{\"queryRef\": \"Cảm xúc.Điểm ròng (đủ dữ liệu)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Khu vực\"}, \"Name\": \"Cơ sở.Khu vực\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Khía cạnh\"}, \"Name\": \"Cảm xúc.Khía cạnh\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm ròng (đủ dữ liệu)\"}, \"Name\": \"Cảm xúc.Điểm ròng (đủ dữ liệu)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"values\": [{\"properties\": {\"backColor\": {\"solid\": {\"color\": {\"expr\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Cảm xúc\"}}, \"Property\": \"Màu ô\"}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}], \"metadata\": \"Cảm xúc.Điểm ròng (đủ dữ liệu)\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm ròng: khu vực × khía cạnh'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 70,
+          "z": 0,
+          "width": 460,
+          "height": 610,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 70, \"width\": 460, \"height\": 610, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Cơ sở.Cơ sở\"}], \"Series\": [{\"queryRef\": \"Cơ sở.Phân khúc\"}], \"X\": [{\"queryRef\": \"Cảm xúc.Điểm Google TB\"}], \"Y\": [{\"queryRef\": \"Cảm xúc.Điểm cảm xúc TB\"}], \"Size\": [{\"queryRef\": \"Cảm xúc.Số lượt nhắc\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Cơ sở\"}, \"Name\": \"Cơ sở.Cơ sở\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Phân khúc\"}, \"Name\": \"Cơ sở.Phân khúc\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm Google TB\"}, \"Name\": \"Cảm xúc.Điểm Google TB\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm cảm xúc TB\"}, \"Name\": \"Cảm xúc.Điểm cảm xúc TB\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Số lượt nhắc\"}, \"Name\": \"Cảm xúc.Số lượt nhắc\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm Google so với cảm xúc trong review (mỗi chấm = 1 cơ sở)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 690,
+          "z": 0,
+          "width": 1240,
+          "height": 26,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 690, \"width\": 1240, \"height\": 26, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"projections\": {}, \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Điểm ròng = %tích cực − %tiêu cực. 69% cặp do PhoBERT tinh chỉnh dự đoán (macro-F1 0,72 trên bộ test), còn lại là nhãn gán tay. Ô trống: ít hơn 5 lượt nhắc.\", \"textStyle\": {\"fontSize\": \"9pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "Trang3",
+      "displayName": "Chi tiết cơ sở",
+      "displayOption": 1,
+      "ordinal": 2,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 900,
+          "height": 44,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"width\": 900, \"height\": 44, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"projections\": {}, \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Chi tiết từng cơ sở\", \"textStyle\": {\"fontSize\": \"18pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 56,
+          "z": 0,
+          "width": 300,
+          "height": 56,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 56, \"width\": 300, \"height\": 56, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Cảm xúc.Khía cạnh\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Khía cạnh\"}, \"Name\": \"Cảm xúc.Khía cạnh\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 335,
+          "y": 56,
+          "z": 0,
+          "width": 300,
+          "height": 56,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 56, \"width\": 300, \"height\": 56, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Cơ sở.Phân khúc\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Phân khúc\"}, \"Name\": \"Cơ sở.Phân khúc\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 56,
+          "z": 0,
+          "width": 610,
+          "height": 56,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 56, \"width\": 610, \"height\": 56, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Cơ sở.Cơ sở\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Cơ sở\"}, \"Name\": \"Cơ sở.Cơ sở\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 120,
+          "z": 0,
+          "width": 480,
+          "height": 330,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 120, \"width\": 480, \"height\": 330, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"map\", \"projections\": {\"Category\": [{\"queryRef\": \"Cơ sở.Cơ sở\"}], \"Series\": [{\"queryRef\": \"Cơ sở.Phân khúc\"}], \"Y\": [{\"queryRef\": \"Avg(Cơ sở.Vĩ độ)\"}], \"X\": [{\"queryRef\": \"Avg(Cơ sở.Kinh độ)\"}], \"Size\": [{\"queryRef\": \"Cảm xúc.Số lượt nhắc\"}], \"Tooltips\": [{\"queryRef\": \"Cảm xúc.Điểm ròng\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Cơ sở\"}, \"Name\": \"Cơ sở.Cơ sở\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Phân khúc\"}, \"Name\": \"Cơ sở.Phân khúc\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Vĩ độ\"}}, \"Function\": 1}, \"Name\": \"Avg(Cơ sở.Vĩ độ)\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Kinh độ\"}}, \"Function\": 1}, \"Name\": \"Avg(Cơ sở.Kinh độ)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Số lượt nhắc\"}, \"Name\": \"Cảm xúc.Số lượt nhắc\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm ròng\"}, \"Name\": \"Cảm xúc.Điểm ròng\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Bản đồ cơ sở (cỡ = số lượt nhắc)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 515,
+          "y": 120,
+          "z": 0,
+          "width": 745,
+          "height": 330,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 515, \"y\": 120, \"width\": 745, \"height\": 330, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"Cơ sở.Cơ sở\"}], \"Columns\": [{\"queryRef\": \"Cảm xúc.Khía cạnh\"}], \"Values\": [{\"queryRef\": \"Cảm xúc.Điểm ròng (đủ dữ liệu)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Cơ sở\"}, \"Name\": \"Cơ sở.Cơ sở\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Khía cạnh\"}, \"Name\": \"Cảm xúc.Khía cạnh\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Điểm ròng (đủ dữ liệu)\"}, \"Name\": \"Cảm xúc.Điểm ròng (đủ dữ liệu)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"values\": [{\"properties\": {\"backColor\": {\"solid\": {\"color\": {\"expr\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Cảm xúc\"}}, \"Property\": \"Màu ô\"}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}], \"metadata\": \"Cảm xúc.Điểm ròng (đủ dữ liệu)\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Điểm ròng: cơ sở × khía cạnh'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 460,
+          "z": 0,
+          "width": 1240,
+          "height": 224,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 460, \"width\": 1240, \"height\": 224, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Cơ sở.Cơ sở\"}, {\"queryRef\": \"Cảm xúc.Khía cạnh\"}, {\"queryRef\": \"Cảm xúc.Nhãn cảm xúc\"}, {\"queryRef\": \"Cảm xúc.Vế câu\"}, {\"queryRef\": \"Review.Ngày\"}, {\"queryRef\": \"Cảm xúc.Nguồn nhãn\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"Cơ sở\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"Cảm xúc\", \"Type\": 0}, {\"Name\": \"r\", \"Entity\": \"Review\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Cơ sở\"}, \"Name\": \"Cơ sở.Cơ sở\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Khía cạnh\"}, \"Name\": \"Cảm xúc.Khía cạnh\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Nhãn cảm xúc\"}, \"Name\": \"Cảm xúc.Nhãn cảm xúc\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Vế câu\"}, \"Name\": \"Cảm xúc.Vế câu\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r\"}}, \"Property\": \"Ngày\"}, \"Name\": \"Review.Ngày\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Nguồn nhãn\"}, \"Name\": \"Cảm xúc.Nguồn nhãn\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Trích dẫn từ review'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 690,
+          "z": 0,
+          "width": 1240,
+          "height": 26,
+          "config": "{\"name\": \"138649c041e65dcb94bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 690, \"width\": 1240, \"height\": 26, \"z\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"projections\": {}, \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Điểm ròng = %tích cực − %tiêu cực. 69% cặp do PhoBERT tinh chỉnh dự đoán (macro-F1 0,72 trên bộ test), còn lại là nhãn gán tay. Ô trống: ít hơn 5 lượt nhắc.\", \"textStyle\": {\"fontSize\": \"9pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}

@@ -29,7 +29,14 @@ mis-prj/
 │   ├── 05_annotation_sets.ipynb        # tạo bộ train/dev/test (cặp vế–khía cạnh) để gán nhãn tay
 │   └── 07_absa_models.ipynb            # so sánh BiLSTM, PhoBERT + BiLSTM và PhoBERT tinh chỉnh
 ├── src/
-│   └── absa_models.py                  # huấn luyện mô hình: python3 src/absa_models.py --eval-set dev|test
+│   ├── absa_models.py                  # huấn luyện mô hình: python3 src/absa_models.py --eval-set dev|test
+│   ├── predict_all.py                  # dự đoán toàn bộ cặp → output/tableau/ (dữ liệu dashboard)
+│   └── build_powerbi.py                # tạo dự án Power BI → powerbi/
+├── docs/
+│   ├── powerbi_dashboard.md            # hướng dẫn mở / chỉnh dashboard Power BI
+│   └── tableau_dashboard.md            # hướng dẫn dựng dashboard bằng Tableau (phương án thay thế)
+├── powerbi/
+│   └── DaNang_ABSA.pbip                # dashboard Power BI – mở bằng Power BI Desktop
 └── output/
     ├── apify/                          # đầu vào để crawl review
     │   ├── apify_input_test.json       #   chạy thử 3 cơ sở
@@ -42,6 +49,7 @@ mis-prj/
     │   ├── hotel_sample_final.csv      #   mẫu sau thay thế – DÙNG CHO CÁC BƯỚC SAU (notebook 02)
     │   └── replacements.csv            #   nhật ký thay thế cơ sở (đưa vào báo cáo)
     ├── models/                         # kết quả mô hình: results_<bộ>.csv, predictions_<bộ>.csv, log
+    ├── tableau/                        # dữ liệu dashboard (fact + dim CSV) – dùng cho cả Power BI và Tableau
     └── figures/                        # biểu đồ cho báo cáo
 ```
 

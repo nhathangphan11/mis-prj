@@ -1,0 +1,560 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "vi-VN",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Cảm xúc",
+        "lineageTag": "e01e5c68-a4a4-5d01-8b10-8ddd3a023139",
+        "columns": [
+          {
+            "name": "pair_id",
+            "dataType": "string",
+            "sourceColumn": "pair_id",
+            "summarizeBy": "none",
+            "lineageTag": "7c50a2e6-169b-578f-bb02-0a168113a0c0",
+            "isHidden": true
+          },
+          {
+            "name": "clause_id",
+            "dataType": "string",
+            "sourceColumn": "clause_id",
+            "summarizeBy": "none",
+            "lineageTag": "a84eec17-9b74-5bdc-9c32-33cba1bc9fc1",
+            "isHidden": true
+          },
+          {
+            "name": "review_id",
+            "dataType": "string",
+            "sourceColumn": "review_id",
+            "summarizeBy": "none",
+            "lineageTag": "57b6b48c-8dd4-5faa-9001-fecc2abb0933",
+            "isHidden": true
+          },
+          {
+            "name": "placeId",
+            "dataType": "string",
+            "sourceColumn": "placeId",
+            "summarizeBy": "none",
+            "lineageTag": "0c626aec-4266-5d68-a577-158bffb65396",
+            "isHidden": true
+          },
+          {
+            "name": "Khía cạnh",
+            "dataType": "string",
+            "sourceColumn": "khia_canh",
+            "summarizeBy": "none",
+            "lineageTag": "a592aa02-3681-58b7-b63c-3798068b6a88"
+          },
+          {
+            "name": "Vế câu",
+            "dataType": "string",
+            "sourceColumn": "ve",
+            "summarizeBy": "none",
+            "lineageTag": "bab58c9e-8d98-55ad-b38a-7d94f32febf6"
+          },
+          {
+            "name": "Nhãn cảm xúc",
+            "dataType": "string",
+            "sourceColumn": "nhan",
+            "summarizeBy": "none",
+            "lineageTag": "e5257296-55c9-57ef-a34c-4dff73a70be0",
+            "sortByColumn": "Thứ tự nhãn"
+          },
+          {
+            "name": "Điểm cảm xúc",
+            "dataType": "int64",
+            "sourceColumn": "diem_cam_xuc",
+            "summarizeBy": "average",
+            "lineageTag": "f368ee63-bacf-59e5-a652-52fad34aa811"
+          },
+          {
+            "name": "Cực tính",
+            "dataType": "string",
+            "sourceColumn": "cuc_tinh",
+            "summarizeBy": "none",
+            "lineageTag": "8e9349ab-021c-5a74-9d24-7ab9279c2476"
+          },
+          {
+            "name": "Nguồn nhãn",
+            "dataType": "string",
+            "sourceColumn": "nguon_nhan",
+            "summarizeBy": "none",
+            "lineageTag": "b34e28aa-4859-50f5-89fd-a396d4e3ae1a"
+          },
+          {
+            "name": "Nhãn dự đoán",
+            "dataType": "string",
+            "sourceColumn": "nhan_du_doan",
+            "summarizeBy": "none",
+            "lineageTag": "d29fa6b5-07a1-5b74-832a-b28807be044d"
+          },
+          {
+            "name": "Độ tin cậy",
+            "dataType": "double",
+            "sourceColumn": "do_tin_cay",
+            "summarizeBy": "none",
+            "lineageTag": "706989a9-516c-51a5-918f-926d766ed694",
+            "formatString": "0%"
+          },
+          {
+            "name": "Thứ tự nhãn",
+            "dataType": "int64",
+            "sourceColumn": "nhan_thu_tu",
+            "summarizeBy": "none",
+            "lineageTag": "4e3cd4fd-f63f-5b80-8386-dcc05e20d4f7",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Số lượt nhắc",
+            "expression": [
+              "COUNTROWS('Cảm xúc')"
+            ],
+            "lineageTag": "b213b2c6-c5a6-5393-8593-e1963e74cf37",
+            "formatString": "#,0",
+            "displayFolder": "Đếm",
+            "description": "Số cặp (vế câu, khía cạnh)"
+          },
+          {
+            "name": "Số cơ sở",
+            "expression": [
+              "DISTINCTCOUNT('Cảm xúc'[placeId])"
+            ],
+            "lineageTag": "32ca8a95-1046-5704-a043-7e3dc85ae2f6",
+            "formatString": "#,0",
+            "displayFolder": "Đếm"
+          },
+          {
+            "name": "Số review",
+            "expression": [
+              "DISTINCTCOUNT('Cảm xúc'[review_id])"
+            ],
+            "lineageTag": "949e018d-3c3d-5512-8c79-4bd22521c50b",
+            "formatString": "#,0",
+            "displayFolder": "Đếm"
+          },
+          {
+            "name": "Điểm cảm xúc TB",
+            "expression": [
+              "AVERAGE('Cảm xúc'[Điểm cảm xúc])"
+            ],
+            "lineageTag": "db173ff5-5818-5db6-9154-8aff473998fa",
+            "formatString": "+0.00;-0.00;0.00",
+            "displayFolder": "Cảm xúc",
+            "description": "Trung bình thang −2 (rất tiêu cực) … +2 (rất tích cực)"
+          },
+          {
+            "name": "% Tích cực",
+            "expression": [
+              "DIVIDE(CALCULATE(COUNTROWS('Cảm xúc'), 'Cảm xúc'[Cực tính] = \"Tích cực\"), [Số lượt nhắc])"
+            ],
+            "lineageTag": "63061627-e316-53c6-8617-e28db3d70a08",
+            "formatString": "0.0%",
+            "displayFolder": "Cảm xúc"
+          },
+          {
+            "name": "% Tiêu cực",
+            "expression": [
+              "DIVIDE(CALCULATE(COUNTROWS('Cảm xúc'), 'Cảm xúc'[Cực tính] = \"Tiêu cực\"), [Số lượt nhắc])"
+            ],
+            "lineageTag": "2054b6d7-720d-5ede-adaa-cc13114b8051",
+            "formatString": "0.0%",
+            "displayFolder": "Cảm xúc"
+          },
+          {
+            "name": "Điểm ròng",
+            "expression": [
+              "[% Tích cực] - [% Tiêu cực]"
+            ],
+            "lineageTag": "d8c75a64-075c-557b-86ee-eac1cce6e5a7",
+            "formatString": "+0%;-0%;0%",
+            "displayFolder": "Cảm xúc",
+            "description": "Net sentiment score = %tích cực − %tiêu cực, từ −100% đến +100%"
+          },
+          {
+            "name": "Điểm ròng (đủ dữ liệu)",
+            "expression": [
+              "IF([Số lượt nhắc] >= 5, [Điểm ròng])"
+            ],
+            "lineageTag": "e05f672f-4dd3-5b01-8c96-3fba00b531fd",
+            "formatString": "+0%;-0%;0%",
+            "displayFolder": "Cảm xúc",
+            "description": "Điểm ròng, để trống nếu ít hơn 5 lượt nhắc"
+          },
+          {
+            "name": "Điểm TB có trọng số",
+            "expression": [
+              "DIVIDE(",
+              "    SUMX('Cảm xúc', 'Cảm xúc'[Điểm cảm xúc] * RELATED('Cơ sở'[Trọng số])),",
+              "    SUMX('Cảm xúc', RELATED('Cơ sở'[Trọng số]))",
+              ")"
+            ],
+            "lineageTag": "32979d81-b1ec-5ed7-bd84-d6366e4a417c",
+            "formatString": "+0.00;-0.00;0.00",
+            "displayFolder": "Cảm xúc",
+            "description": "Ước lượng toàn thành phố theo trọng số mẫu phân tầng"
+          },
+          {
+            "name": "Điểm Google TB",
+            "expression": [
+              "AVERAGE('Cơ sở'[Điểm Google])"
+            ],
+            "lineageTag": "5030883a-9e20-5ff8-9499-5aa043632099",
+            "formatString": "0.0",
+            "displayFolder": "Cảm xúc"
+          },
+          {
+            "name": "% do mô hình dự đoán",
+            "expression": [
+              "DIVIDE(CALCULATE(COUNTROWS('Cảm xúc'), 'Cảm xúc'[Nguồn nhãn] = \"Mô hình dự đoán\"), [Số lượt nhắc])"
+            ],
+            "lineageTag": "4ecbd6fd-b1a9-5a82-9c3f-eabbc74a3a1f",
+            "formatString": "0%",
+            "displayFolder": "Đếm"
+          },
+          {
+            "name": "Màu cột",
+            "expression": [
+              "VAR x = [Điểm ròng]",
+              "RETURN",
+              "    IF(NOT ISBLANK(x),",
+              "        SWITCH(TRUE(),",
+              "            x >= 0.6, \"#1A9850\",",
+              "            x >= 0.3, \"#66BD63\",",
+              "            x >= 0, \"#A6D96A\",",
+              "            x >= -0.3, \"#F46D43\",",
+              "            \"#D73027\"))"
+            ],
+            "lineageTag": "c81f92a5-edb6-5904-87a9-68f021ae1cb5",
+            "displayFolder": "Định dạng"
+          },
+          {
+            "name": "Màu ô",
+            "expression": [
+              "VAR x = [Điểm ròng (đủ dữ liệu)]",
+              "RETURN",
+              "    IF(NOT ISBLANK(x),",
+              "        SWITCH(TRUE(),",
+              "            x >= 0.6, \"#66BD63\",",
+              "            x >= 0.4, \"#A6D96A\",",
+              "            x >= 0.2, \"#D9EF8B\",",
+              "            x >= 0, \"#FFFFBF\",",
+              "            x >= -0.2, \"#FEE08B\",",
+              "            x >= -0.4, \"#FDAE61\",",
+              "            \"#F46D43\"))"
+            ],
+            "lineageTag": "8a8f3293-2730-5efc-b8a9-4406f97b7b1d",
+            "displayFolder": "Định dạng"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cảm xúc",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Nguon = Csv.Document(DocNguon(\"fact_khia_canh.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    TieuDe = Table.PromoteHeaders(Nguon, [PromoteAllScalars = true]),",
+                "    Kieu = Table.TransformColumnTypes(TieuDe, {{\"diem_cam_xuc\", Int64.Type}, {\"do_tin_cay\", type number}}, \"en-US\"),",
+                "    ThuTu = Table.AddColumn(Kieu, \"nhan_thu_tu\", each [diem_cam_xuc] + 3, Int64.Type)",
+                "in",
+                "    ThuTu"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Cơ sở",
+        "lineageTag": "02c7b792-dd21-5183-a3dc-576f6851c5e4",
+        "columns": [
+          {
+            "name": "placeId",
+            "dataType": "string",
+            "sourceColumn": "placeId",
+            "summarizeBy": "none",
+            "lineageTag": "0c626aec-4266-5d68-a577-158bffb65396",
+            "isHidden": true
+          },
+          {
+            "name": "Cơ sở",
+            "dataType": "string",
+            "sourceColumn": "title",
+            "summarizeBy": "none",
+            "lineageTag": "f8f67c2b-f5e5-569a-a491-4325cb9b3bf5"
+          },
+          {
+            "name": "Phân khúc",
+            "dataType": "string",
+            "sourceColumn": "phan_khuc",
+            "summarizeBy": "none",
+            "lineageTag": "3dfd54a5-577f-5133-99f8-9dcbda923739"
+          },
+          {
+            "name": "Khu vực",
+            "dataType": "string",
+            "sourceColumn": "khu_vuc",
+            "summarizeBy": "none",
+            "lineageTag": "c8e3dbe4-78af-5d01-8625-899bb5659848"
+          },
+          {
+            "name": "Phường",
+            "dataType": "string",
+            "sourceColumn": "phuong",
+            "summarizeBy": "none",
+            "lineageTag": "9ee7599f-3d79-5f56-89a9-5c32cab242c9"
+          },
+          {
+            "name": "Loại hình Google",
+            "dataType": "string",
+            "sourceColumn": "categoryName",
+            "summarizeBy": "none",
+            "lineageTag": "f3aee876-ef03-5332-a87a-93fe6a3a0de4"
+          },
+          {
+            "name": "Hạng sao",
+            "dataType": "string",
+            "sourceColumn": "hotelStars",
+            "summarizeBy": "none",
+            "lineageTag": "24ec8bfe-0177-5268-a798-4e780cd3e351"
+          },
+          {
+            "name": "Điểm Google",
+            "dataType": "double",
+            "sourceColumn": "totalScore",
+            "summarizeBy": "none",
+            "lineageTag": "10aeee68-fdbe-5dd2-8090-2bd6019e5bb6"
+          },
+          {
+            "name": "Số review Google",
+            "dataType": "int64",
+            "sourceColumn": "reviewsCount",
+            "summarizeBy": "none",
+            "lineageTag": "d45f02c4-270f-55fa-9ad1-656d053b703e"
+          },
+          {
+            "name": "Trọng số",
+            "dataType": "double",
+            "sourceColumn": "trong_so",
+            "summarizeBy": "none",
+            "lineageTag": "6539ec6c-4893-5ce8-a9ad-30f551accba1"
+          },
+          {
+            "name": "Vĩ độ",
+            "dataType": "double",
+            "sourceColumn": "lat",
+            "summarizeBy": "none",
+            "lineageTag": "45f13904-6164-56c7-b409-1e41c11d28eb",
+            "dataCategory": "Latitude"
+          },
+          {
+            "name": "Kinh độ",
+            "dataType": "double",
+            "sourceColumn": "lng",
+            "summarizeBy": "none",
+            "lineageTag": "d34962ad-8aa8-55d3-85f5-db3feb94c84a",
+            "dataCategory": "Longitude"
+          },
+          {
+            "name": "Địa chỉ",
+            "dataType": "string",
+            "sourceColumn": "address",
+            "summarizeBy": "none",
+            "lineageTag": "b045761f-a946-512d-bcf9-4cac79cd1a71"
+          },
+          {
+            "name": "Link Google Maps",
+            "dataType": "string",
+            "sourceColumn": "url",
+            "summarizeBy": "none",
+            "lineageTag": "b03e881e-83e5-5a5f-90d0-104ec8b304d0",
+            "dataCategory": "WebUrl"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "Cơ sở",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Nguon = Csv.Document(DocNguon(\"dim_co_so.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    TieuDe = Table.PromoteHeaders(Nguon, [PromoteAllScalars = true]),",
+                "    Kieu = Table.TransformColumnTypes(TieuDe, {{\"totalScore\", type number}, {\"reviewsCount\", Int64.Type}, {\"trong_so\", type number}, {\"lat\", type number}, {\"lng\", type number}}, \"en-US\")",
+                "in",
+                "    Kieu"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Review",
+        "lineageTag": "5e80ca0f-a181-5824-9e4d-79bd5e9dc8d2",
+        "columns": [
+          {
+            "name": "review_id",
+            "dataType": "string",
+            "sourceColumn": "review_id",
+            "summarizeBy": "none",
+            "lineageTag": "57b6b48c-8dd4-5faa-9001-fecc2abb0933",
+            "isHidden": true
+          },
+          {
+            "name": "placeId",
+            "dataType": "string",
+            "sourceColumn": "placeId",
+            "summarizeBy": "none",
+            "lineageTag": "0c626aec-4266-5d68-a577-158bffb65396",
+            "isHidden": true
+          },
+          {
+            "name": "Ngày",
+            "dataType": "dateTime",
+            "sourceColumn": "ngay",
+            "summarizeBy": "none",
+            "lineageTag": "356a7e03-7bb4-5b1c-9a31-97cedaf12a99",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "Năm",
+            "dataType": "string",
+            "sourceColumn": "nam_nhom",
+            "summarizeBy": "none",
+            "lineageTag": "ac463a6e-333b-5489-af23-dbf677251f93",
+            "sortByColumn": "Năm (số)"
+          },
+          {
+            "name": "Năm (số)",
+            "dataType": "int64",
+            "sourceColumn": "nam_so",
+            "summarizeBy": "none",
+            "lineageTag": "08cade51-2f2b-5863-b080-2faadead520d",
+            "isHidden": true
+          },
+          {
+            "name": "Sao review",
+            "dataType": "int64",
+            "sourceColumn": "diem",
+            "summarizeBy": "average",
+            "lineageTag": "2c7e8953-25e6-5749-ae33-d1e2778f8428"
+          },
+          {
+            "name": "Điểm phòng",
+            "dataType": "double",
+            "sourceColumn": "diem_phong",
+            "summarizeBy": "average",
+            "lineageTag": "ee4c221a-bd0f-556e-85ae-a3bbd6f834a9"
+          },
+          {
+            "name": "Điểm dịch vụ",
+            "dataType": "double",
+            "sourceColumn": "diem_dich_vu",
+            "summarizeBy": "average",
+            "lineageTag": "c9763099-e75a-5dde-9e58-7000ba9e2056"
+          },
+          {
+            "name": "Điểm vị trí",
+            "dataType": "double",
+            "sourceColumn": "diem_vi_tri",
+            "summarizeBy": "average",
+            "lineageTag": "dcd9fa79-c278-52e6-9069-a8d552fd4ed5"
+          },
+          {
+            "name": "Số từ",
+            "dataType": "int64",
+            "sourceColumn": "so_tu",
+            "summarizeBy": "none",
+            "lineageTag": "450fd3f6-fcd8-5908-9022-ee618b8e154f"
+          },
+          {
+            "name": "Nội dung review",
+            "dataType": "string",
+            "sourceColumn": "text",
+            "summarizeBy": "none",
+            "lineageTag": "3cffd557-6488-5842-8ef0-3ca0e18aa17f"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "Review",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Nguon = Csv.Document(DocNguon(\"dim_review.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    TieuDe = Table.PromoteHeaders(Nguon, [PromoteAllScalars = true]),",
+                "    Kieu = Table.TransformColumnTypes(TieuDe, {{\"ngay\", type date}, {\"diem\", Int64.Type}, {\"diem_phong\", type number}, {\"diem_dich_vu\", type number}, {\"diem_vi_tri\", type number}, {\"so_tu\", Int64.Type}}, \"en-US\"),",
+                "    Nam = Table.AddColumn(Kieu, \"nam_so\", each if [ngay] = null then null else List.Max({Date.Year([ngay]), 2018}), Int64.Type),",
+                "    NhomNam = Table.AddColumn(Nam, \"nam_nhom\", each if [nam_so] = null then null else if [nam_so] = 2018 then \"≤2018\" else Text.From([nam_so]), type text)",
+                "in",
+                "    NhomNam"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "cx_coso",
+        "fromTable": "Cảm xúc",
+        "fromColumn": "placeId",
+        "toTable": "Cơ sở",
+        "toColumn": "placeId"
+      },
+      {
+        "name": "cx_review",
+        "fromTable": "Cảm xúc",
+        "fromColumn": "review_id",
+        "toTable": "Review",
+        "toColumn": "review_id"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ThuMucDuLieu",
+        "kind": "m",
+        "lineageTag": "5ecf0950-41bf-52eb-b977-120c1335c32d",
+        "description": "URL GitHub raw hoặc thư mục trên máy (kết thúc bằng / hoặc \\) chứa các file CSV",
+        "expression": "\"https://raw.githubusercontent.com/nhathangphan11/mis-prj/main/output/tableau/\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      },
+      {
+        "name": "DocNguon",
+        "kind": "m",
+        "lineageTag": "7fd81c17-31c4-5c7e-98d0-2ea776050d1a",
+        "expression": [
+          "(ten as text) as binary =>",
+          "    if Text.StartsWith(ThuMucDuLieu, \"http\")",
+          "    then Web.Contents(ThuMucDuLieu, [RelativePath = ten])",
+          "    else File.Contents(ThuMucDuLieu & ten)"
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"ThuMucDuLieu\", \"DocNguon\", \"C\\u1ea3m x\\u00fac\", \"C\\u01a1 s\\u1edf\", \"Review\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
