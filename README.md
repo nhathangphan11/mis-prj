@@ -27,7 +27,7 @@ mis-prj/
 │   ├── 03_clean_reviews.ipynb          # làm sạch, lọc review tiếng Việt
 │   ├── 04_aspect_clauses.ipynb         # tách vế, gán khía cạnh bằng từ điển, kiểm chứng từ điển bằng tần suất từ
 │   ├── 05_annotation_sets.ipynb        # tạo bộ train/dev/test (cặp vế–khía cạnh) để gán nhãn tay
-│   └── 07_absa_models.ipynb            # so sánh BiLSTM, PhoBERT + BiLSTM, PhoBERT tinh chỉnh (± BiLSTM)
+│   └── 07_absa_models.ipynb            # so sánh 7 mô hình (BiLSTM, PhoBERT, XLM-R, trọng số lớp…), chọn trên dev
 ├── src/
 │   ├── absa_models.py                  # huấn luyện mô hình: python3 src/absa_models.py --eval-set dev|test
 │   ├── predict_all.py                  # dự đoán toàn bộ cặp → output/tableau/ (dữ liệu dashboard)
