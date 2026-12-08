@@ -1,6 +1,17 @@
 [theme]
 base = "light"
-primaryColor = "#257de0"
+primaryColor = "#1b64be"
+backgroundColor = "#f4f6fa"
+secondaryBackgroundColor = "#eef2f7"
+textColor = "#1e293b"
+borderColor = "#e3e8ef"
+baseRadius = "0.6rem"
+
+[theme.sidebar]
+backgroundColor = "#ffffff"
+
+[client]
+toolbarMode = "minimal"
 
 [server]
 headless = true
