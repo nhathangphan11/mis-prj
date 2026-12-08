@@ -37,7 +37,7 @@ Mỗi lần đẩy code hoặc dữ liệu mới lên `main`, app sẽ tự cậ
 |---|---|
 | **Tổng quan** | 5 chỉ số KPI. Điểm ròng theo khía cạnh. Phân bố 5 mức cảm xúc. Xu hướng điểm ròng theo năm (chọn được khía cạnh hiển thị). |
 | **Phân khúc & khu vực** | Heatmap điểm ròng: phân khúc × khía cạnh và khu vực × khía cạnh. Biểu đồ phân tán điểm Google so với điểm cảm xúc trong review, kèm hệ số tương quan. |
-| **Cơ sở lưu trú** | Bản đồ cơ sở, tô màu theo điểm ròng của khía cạnh đang chọn. Bảng xếp hạng cơ sở. Hồ sơ từng cơ sở: điểm ròng theo khía cạnh so với trung bình phân khúc, các câu khách khen và khách chê. |
+| **Cơ sở lưu trú** | **Tìm cơ sở phù hợp:** chọn các khía cạnh bạn quan tâm, số lượt nhắc tối thiểu và điểm Google tối thiểu → bảng xếp hạng theo *điểm phù hợp* (đã hiệu chỉnh theo số lượt nhắc), kèm điểm từng khía cạnh, khía cạnh mạnh nhất và yếu nhất. Bấm vào một dòng để mở hồ sơ. **Hồ sơ cơ sở:** chỉ số chính, hạng trong phân khúc; *nhận định tự động* (điểm mạnh và điểm yếu so với trung bình phân khúc, khía cạnh bị chê nhiều nhất, xu hướng 12 tháng, chênh lệch giữa điểm Google và cảm xúc, review dồn vào một quý); bản đồ vị trí và 5 đối thủ gần nhất cùng phân khúc; biểu đồ so với trung bình phân khúc; diễn biến theo năm hoặc theo quý; bảng so sánh với đối thủ; các câu khách khen và chê, lọc theo khía cạnh. |
 | **Trích dẫn review** | Tìm vế câu theo khía cạnh, nhãn cảm xúc và từ khóa, ví dụ "ồn" hoặc "bữa sáng". |
 
 ## 4. Chỉ số
@@ -46,6 +46,7 @@ Mỗi lần đẩy code hoặc dữ liệu mới lên `main`, app sẽ tự cậ
 - **Điểm cảm xúc TB**: trung bình theo thang −2 (rất tiêu cực) … +2 (rất tích cực).
 - **Điểm TB có trọng số**: tính theo trọng số chọn mẫu phân tầng (`trong_so`), dùng để ước lượng cho toàn thành phố.
 - Ô hoặc cơ sở có **dưới 5 lượt nhắc** được để trống hoặc ẩn đi, vì quá ít dữ liệu để kết luận.
+- **Điểm phù hợp** (tab Cơ sở lưu trú) = trung bình các khía cạnh đã chọn của điểm ròng hiệu chỉnh (n·điểm ròng + 5·TB thành phố) / (n + 5). Cách này kéo điểm của cơ sở ít lượt nhắc về mức trung bình, nên 3/3 lượt khen không xếp trên 90/100.
 
 ## 5. Lưu ý diễn giải
 
