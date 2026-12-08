@@ -4,6 +4,7 @@ Chạy:  streamlit run dashboard/app.py
 Dữ liệu: output/tableau/*.csv (do src/predict_all.py tạo).
 """
 import html
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +54,8 @@ header[data-testid="stHeader"] {background: transparent;}
 .kpi .lb {font-size: .82rem; color: #64748b;}
 .kpi .vl {font-size: 1.75rem; font-weight: 700; color: #1e293b; line-height: 1.2; margin-top: .15rem;}
 .kpi .sb {font-size: .76rem; color: #94a3b8; margin-top: .1rem;}
+.kpi-grid.nho {gap: .5rem;} .kpi-grid.nho .kpi {padding: .55rem .7rem; border-left-width: 3px;}
+.kpi-grid.nho .lb {font-size: .74rem;} .kpi-grid.nho .vl {font-size: 1.3rem;} .kpi-grid.nho .sb {font-size: .68rem;}
 /* thẻ biểu đồ */
 [data-testid="stVerticalBlockBorderWrapper"] {background: #fff; border-radius: 14px;}
 .card-title {font-weight: 650; font-size: 1.02rem; color: #1e293b; margin-bottom: .1rem;}
@@ -137,10 +140,10 @@ def ve(k, fig, **kw):
     k.plotly_chart(fig, use_container_width=True, config={"displaylogo": False, **kw})
 
 
-def kpi(o, w=170):
+def kpi(o, w=170, nho=False):
     html = "".join(f'<div class="kpi" style="--c:{c}" title="{g}"><div class="lb">{lb}</div>'
                    f'<div class="vl">{vl}</div><div class="sb">{sb}</div></div>' for lb, vl, sb, c, g in o)
-    st.markdown(f'<div class="kpi-grid" style="--w:{w}px">{html}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="kpi-grid{" nho" if nho else ""}" style="--w:{w}px">{html}</div>', unsafe_allow_html=True)
 
 
 def heatmap(d, hang):
@@ -201,7 +204,8 @@ if d.empty:
     st.warning("Không có dữ liệu với bộ lọc hiện tại.")
     st.stop()
 
-tab1, tab2, tab3, tab4 = st.tabs(["📊 Tổng quan", "🗂️ Phân khúc & khu vực", "🏨 Cơ sở lưu trú", "💬 Trích dẫn review"])
+tab1, tab2, tab3, tab_ss, tab4 = st.tabs(["📊 Tổng quan", "🗂️ Phân khúc & khu vực", "🏨 Cơ sở lưu trú",
+                                       "⚖️ So sánh cơ sở", "💬 Trích dẫn review"])
 
 # ---------------------------------------------------------------- 1. tổng quan
 with tab1:
@@ -324,6 +328,21 @@ def bang_mau(df, cot_diem, dinh_dang=None):
     return hien.style.apply(lambda col: [nen_diem(v) for v in so[col.name]], subset=cot_diem)
 
 
+def bo_dau(x):
+    """Chữ thường, bỏ dấu tiếng Việt – để tìm 'hoang gia' ra 'Hoàng Gia'."""
+    x = unicodedata.normalize("NFD", str(x).lower().replace("đ", "d"))
+    return "".join(c for c in x if unicodedata.category(c) != "Mn")
+
+
+def tim_ten(series, tu):
+    """Mặt nạ True cho các tên chứa mọi từ trong chuỗi tìm (không phân biệt dấu, hoa/thường)."""
+    ds = series.map(bo_dau)
+    m = pd.Series(True, index=series.index)
+    for w in bo_dau(tu).split():
+        m &= ds.str.contains(w, regex=False)
+    return m
+
+
 def trich(dong, mau):
     """Danh sách câu trích dạng thẻ nhỏ."""
     if dong.empty:
@@ -344,6 +363,7 @@ def tab_co_so():
             "Chọn các khía cạnh quan trọng với bạn. Điểm phù hợp = trung bình điểm ròng của các khía cạnh đó, "
             f"đã hiệu chỉnh theo số lượt nhắc (cơ sở ít review bị kéo về mức trung bình thành phố, nên 3/3 khen "
             f"không xếp trên 90/100 khen). Bộ lọc phân khúc, khu vực ở thanh bên vẫn áp dụng.")
+    tu_khoa = k.text_input("🔍 Tìm theo tên cơ sở", placeholder="gõ tên, có dấu hay không dấu đều được – ví dụ: muong thanh, sala, homestay")
     c1, c2, c3 = k.columns([4, 2, 2])
     quan_tam = c1.multiselect("Khía cạnh bạn quan tâm", list(MAU_KC),
                               default=["Phòng", "Vệ sinh", "Nhân viên/Dịch vụ"])
@@ -364,12 +384,24 @@ def tab_co_so():
     t["hang"] = np.arange(1, len(t) + 1)
     t["muc"] = t.phu_hop.map(muc_diem)
 
-    if t.empty:
+    an_bot = 0
+    if tu_khoa.strip():
+        khop_tat_ca = tong[tim_ten(tong.title, tu_khoa)]
+        t = t[tim_ten(t.title, tu_khoa)].reset_index(drop=True)
+        an_bot = len(khop_tat_ca) - len(t)
+        if khop_tat_ca.empty:
+            st.warning(f"Không tìm thấy cơ sở nào có tên chứa “{tu_khoa}”.")
+        elif an_bot:
+            st.info(f"Có {an_bot} cơ sở khớp tên nhưng bị ẩn khỏi bảng vì chưa đạt ngưỡng lượt nhắc / điểm Google ở trên "
+                    "(hoặc bộ lọc thanh bên) – vẫn xem được ở mục Hồ sơ cơ sở bên dưới: "
+                    + ", ".join(sorted(set(khop_tat_ca.title) - set(t.title))[:8]))
+
+    if t.empty and not tu_khoa.strip():
         st.info("Không có cơ sở nào thỏa điều kiện – hãy giảm số lượt nhắc tối thiểu hoặc điểm Google.")
         return
 
     if True:
-        k = the(f"Xếp hạng {len(t)} cơ sở theo điểm phù hợp",
+        k = the(f"Xếp hạng {len(t)} cơ sở theo điểm phù hợp" + (f" – khớp “{tu_khoa.strip()}”" if tu_khoa.strip() else ""),
                 "👆 Bấm vào một dòng để xem hồ sơ chi tiết bên dưới · Phù hợp = điểm đã hiệu chỉnh · "
                 "các cột khía cạnh = điểm ròng thực tế")
         hien = t[["hang", "title", "phu_hop"]].copy()
@@ -387,9 +419,16 @@ def tab_co_so():
                                "phu_hop": st.column_config.NumberColumn("Phù hợp", width="small"),
                                "manh": "Mạnh nhất", "yeu": "Yếu nhất"})
     # ---- B. hồ sơ cơ sở
-    dong_chon = chon.selection.rows if chon is not None else []
-    mac_dinh = t.title.iloc[dong_chon[0]] if dong_chon else t.title.iloc[0]
+    dong_chon = [r for r in (chon.selection.rows if chon is not None else []) if r < len(t)]
     ds_ten = sorted(tong.title.unique())
+    if dong_chon:
+        mac_dinh = t.title.iloc[dong_chon[0]]
+    elif len(t):
+        mac_dinh = t.title.iloc[0]
+    elif tu_khoa.strip() and tim_ten(tong.title, tu_khoa).any():
+        mac_dinh = tong[tim_ten(tong.title, tu_khoa)].title.iloc[0]
+    else:
+        mac_dinh = ds_ten[0]
     st.markdown('<div class="section">🏨 Hồ sơ cơ sở</div>', unsafe_allow_html=True)
     ten = st.selectbox("Cơ sở (bấm vào bảng ở trên hoặc chọn/gõ tên tại đây)", ds_ten, index=ds_ten.index(mac_dinh))
     dc = d[d.title == ten]
@@ -483,7 +522,7 @@ def tab_co_so():
                   mau_diem(drc) if pd.notna(drc) else "#c8c8c8", CHU_THICH_DR),
                  ("Hạng", f"#{hang_pk}" if hang_pk else "–",
                   f"/ {len(tong_pk)} {info.phan_khuc.lower()}", "#1b64be", "Hạng trong phân khúc theo điểm ròng chung")],
-                w=115)
+                w=90, nho=True)
             st.link_button("📍 Mở trên Google Maps", info.url, use_container_width=True)
     with c_tt:
         the("💡 Nhận định nhanh", f"Tự động rút ra từ {len(dc)} lượt nhắc, so với TB phân khúc {info.phan_khuc}").markdown(
@@ -560,6 +599,149 @@ def tab_co_so():
 
 with tab3:
     tab_co_so()
+
+# ---------------------------------------------------------------- 4. so sánh
+MAU_SS = ["#1b64be", "#f47230", "#00a37a"]
+
+
+def tab_so_sanh():
+    tong = tong_hop(d, "placeId").merge(co_so, on="placeId")
+    tong["nhan_hien"] = tong.title + " · " + tong.phan_khuc + " · " + tong.khu_vuc
+    nhan = dict(zip(tong.placeId, tong.nhan_hien))
+    ten_cs = dict(zip(tong.placeId, tong.title))
+    mac_dinh = tong.nlargest(2, "so_luot").placeId.tolist()
+
+    k = the("⚖️ So sánh 2–3 cơ sở", "Gõ tên vào ô để tìm (có dấu) · tối đa 3 cơ sở · bộ lọc thanh bên vẫn áp dụng")
+    c1, c2 = k.columns([5, 3])
+    goi_y = c2.text_input("Tìm nhanh (không dấu cũng được)", placeholder="vd: muong thanh", key="ss_tim")
+    ung_vien = tong.sort_values("title")
+    if goi_y.strip():
+        khop = ung_vien[tim_ten(ung_vien.title, goi_y)]
+        c2.caption(f"{len(khop)} cơ sở khớp – chọn ở ô bên trái" if len(khop) else "Không có cơ sở nào khớp")
+        ung_vien = pd.concat([khop, ung_vien[~ung_vien.placeId.isin(khop.placeId)]])
+    chon = c1.multiselect("Cơ sở cần so sánh", ung_vien.placeId.tolist(), default=mac_dinh, max_selections=3,
+                          format_func=nhan.get, key="ss_chon", placeholder="Chọn 2–3 cơ sở")
+    if len(chon) < 2:
+        st.info("Chọn ít nhất 2 cơ sở để so sánh.")
+        return
+
+    mau = dict(zip(chon, MAU_SS))
+    dd = d[d.placeId.isin(chon)]
+    tt = tong.set_index("placeId").loc[chon]
+    tk = tong_hop(dd, ["placeId", "khia_canh"])
+    tk["du"] = tk.so_luot >= TOI_THIEU_KC
+
+    # ---- thẻ tổng quan từng cơ sở
+    cols = st.columns(len(chon), gap="medium")
+    for c, pid in zip(cols, chon):
+        r = tt.loc[pid]
+        dr = r.diem_rong
+        with c:
+            kk = the(f'<span style="color:{mau[pid]}">●</span> {html.escape(r.title)}',
+                     f"{r.phan_khuc} · {r.khu_vuc}")
+            with kk:
+                kpi([("Google", f"{r.totalScore:.1f}" if pd.notna(r.totalScore) else "–",
+                      f"{int(r.reviewsCount):,} đánh giá" if pd.notna(r.reviewsCount) else "", "#f2a600", ""),
+                     ("Điểm ròng", pct(dr), f"{r.tc:.0%} khen · {r.tieu:.0%} chê", mau_diem(dr), CHU_THICH_DR),
+                     ("Lượt nhắc", f"{int(r.so_luot):,}", "khía cạnh", "#84b9f3", "")], w=72, nho=True)
+                st.link_button("📍 Google Maps", r.url, use_container_width=True)
+
+    # ---- kết luận nhanh
+    bang = tk[tk.du].pivot(index="khia_canh", columns="placeId", values="diem_rong").reindex(list(MAU_KC))
+    y = []
+    for pid in chon:
+        hon = []
+        for kc, h in bang.iterrows():
+            if h.notna().sum() >= 2 and pd.notna(h.get(pid)) and h.get(pid) == h.max() and (h.max() - h.drop(pid).max()) >= 0.05:
+                hon.append(f"{kc} ({h.get(pid):+.0%})")
+        y.append(f'<span style="color:{mau[pid]}">●</span> <b>{html.escape(ten_cs[pid])}</b> '
+                 + (f"dẫn đầu ở: {', '.join(hon)}." if hon else "không dẫn đầu rõ rệt ở khía cạnh nào (chênh &lt; 5 điểm %)."))
+    tot = tt.diem_rong.idxmax()
+    y.append(f"🏆 <b>Điểm ròng chung cao nhất</b>: {html.escape(ten_cs[tot])} ({tt.diem_rong.max():+.0%}).")
+    thieu = [kc for kc, h in bang.iterrows() if h.notna().sum() < 2]
+    if thieu:
+        y.append(f"ℹ️ Chưa đủ dữ liệu để so sánh (cần ≥ {TOI_THIEU_KC} lượt nhắc ở ít nhất 2 cơ sở): {', '.join(thieu)}.")
+    if (tt.so_luot < 20).any():
+        y.append("⚠️ Có cơ sở dưới 20 lượt nhắc – chênh lệch có thể do ngẫu nhiên.")
+    for pid in chon:
+        quy = dd[dd.placeId == pid].ngay.dt.to_period("Q").value_counts()
+        n = int(tt.loc[pid].so_luot)
+        if n >= 20 and len(quy) and quy.iloc[0] / n >= 0.6:
+            y.append(f"⏱️ {html.escape(ten_cs[pid])}: {quy.iloc[0] / n:.0%} lượt nhắc dồn vào "
+                     f"{str(quy.index[0]).replace('Q', ' Q')} – review tập trung trong thời gian ngắn, nên đối chiếu thêm.")
+    the("💡 Kết luận nhanh", "Chỉ tính khía cạnh có đủ dữ liệu; “dẫn đầu” = cao nhất và hơn cơ sở xếp sau ≥ 5 điểm %").markdown(
+        '<div class="insight">' + "".join(f"<p>{x}</p>" for x in y) + "</div>", unsafe_allow_html=True)
+
+    # ---- biểu đồ và bảng theo khía cạnh
+    fig = go.Figure()
+    for pid in chon:
+        x = tk[tk.placeId == pid].set_index("khia_canh").reindex(list(MAU_KC))
+        fig.add_bar(y=list(MAU_KC), x=x.diem_rong, orientation="h", name=ten_cs[pid][:35], marker_color=mau[pid],
+                    marker_opacity=[1 if du is True else 0.3 for du in x.du], customdata=x.so_luot.fillna(0),
+                    text=[pct(v) for v in x.diem_rong], textposition="outside", cliponaxis=False,
+                    hovertemplate="%{y} · " + ten_cs[pid][:30].replace("%", "") + ": %{x:+.0%} (%{customdata} lượt nhắc)<extra></extra>")
+    fig.update_layout(barmode="group", bargap=0.25, bargroupgap=0.05,
+                      xaxis=dict(tickformat="+.0%", range=[-1.15, 1.35], title=None),
+                      yaxis=dict(autorange="reversed", title=None))
+    ve(the("Điểm ròng theo khía cạnh", f"Cột mờ = dưới {TOI_THIEU_KC} lượt nhắc, kém tin cậy"),
+       bo_cuc(fig, 100 + 56 * len(MAU_KC)))
+
+    so = pd.DataFrame(index=list(MAU_KC))
+    for pid in chon:
+        x = tk[tk.placeId == pid].set_index("khia_canh").reindex(list(MAU_KC))
+        so[ten_cs[pid]] = [("–" if pd.isna(v) else f"{v:+.0%}") + (f"  ({int(n)})" if pd.notna(n) else "")
+                           for v, n in zip(x.diem_rong, x.so_luot)]
+    so = so.reset_index(names="Khía cạnh")
+
+    def to_dam(row):
+        h = bang.loc[row["Khía cạnh"]] if row["Khía cạnh"] in bang.index else pd.Series(dtype=float)
+        out = [""]
+        for pid in chon:
+            v = h.get(pid, np.nan)
+            out.append(("font-weight: 700; " if h.notna().sum() >= 2 and pd.notna(v) and v == h.max() else "")
+                       + (nen_diem(v) or ""))
+        return out
+
+    the("Bảng so sánh", "Điểm ròng (số lượt nhắc) · in đậm = cao nhất").dataframe(
+        so.style.apply(to_dam, axis=1), hide_index=True, use_container_width=True, height=38 + 35 * len(so))
+
+    # ---- diễn biến theo năm
+    tn = tong_hop(dd, ["placeId", "nam"])
+    tn = tn[tn.so_luot >= 5]
+    if tn.nam.nunique() >= 2:
+        fig = go.Figure()
+        for pid in chon:
+            x = tn[tn.placeId == pid]
+            fig.add_scatter(x=x.nam, y=x.diem_rong, mode="lines+markers", name=ten_cs[pid][:35],
+                            line=dict(color=mau[pid], width=2.5), marker_size=8, customdata=x.so_luot,
+                            hovertemplate="%{x}: %{y:+.0%} (%{customdata} lượt)<extra></extra>")
+        fig.update_layout(yaxis=dict(tickformat="+.0%", range=[-1.1, 1.15], title=None),
+                          xaxis=dict(dtick=1, title=None), hovermode="x unified")
+        ve(the("Điểm ròng theo năm", "Chỉ hiện năm có ≥ 5 lượt nhắc"), bo_cuc(fig, 320))
+
+    # ---- câu khách nói
+    k = the("🗣️ Khách nói gì về từng nơi", "Câu mới nhất trước · chọn khía cạnh để so cùng một tiêu chí")
+    loc_kc = k.segmented_control("Khía cạnh", ["Tất cả"] + list(MAU_KC), default="Tất cả",
+                                 label_visibility="collapsed", key="ss_loc_kc")
+    cols = k.columns(len(chon), gap="medium")
+    for c, pid in zip(cols, chon):
+        dq = dd[dd.placeId == pid]
+        if loc_kc not in (None, "Tất cả"):
+            dq = dq[dq.khia_canh == loc_kc]
+        khen = dq[dq.diem_cam_xuc > 0].sort_values("ngay", ascending=False)
+        che = dq[dq.diem_cam_xuc < 0].sort_values("ngay", ascending=False)
+        c.markdown(f'<div class="card-title"><span style="color:{mau[pid]}">●</span> {html.escape(ten_cs[pid])}</div>',
+                   unsafe_allow_html=True)
+        c.markdown(f"**👎 Chê ({len(che)})**")
+        c.markdown(f'<div class="qbox" style="max-height:260px">{trich(che.head(15), "#b2302f")}</div>',
+                   unsafe_allow_html=True)
+        c.markdown(f"**👍 Khen ({len(khen)})**")
+        c.markdown(f'<div class="qbox" style="max-height:260px">{trich(khen.head(15), "#1b64be")}</div>',
+                   unsafe_allow_html=True)
+
+
+with tab_ss:
+    tab_so_sanh()
 
 # ---------------------------------------------------------------- 4. trích dẫn
 with tab4:
