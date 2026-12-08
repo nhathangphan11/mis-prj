@@ -1,0 +1,77 @@
+Đọc dữ liệu…
+  train 2173 vế | val 364 vế | test 1030 vế
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8645.18it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  từ vựng BiLSTM: 960 từ
+  giữ kết quả cũ của: ['bilstm', 'phobert_bilstm', 'phobert_ft']
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11743.63it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    phobert_ft_bilstm seed 0 epoch 1: val macro-F1 0.5714
+    phobert_ft_bilstm seed 0 epoch 2: val macro-F1 0.7770
+    phobert_ft_bilstm seed 0 epoch 3: val macro-F1 0.7918
+    phobert_ft_bilstm seed 0 epoch 4: val macro-F1 0.7822
+  phobert_ft_bilstm seed 0: macro-F1 0.7248 acc 0.8546 (3 epoch, 596s)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10368.79it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    phobert_ft_bilstm seed 1 epoch 1: val macro-F1 0.6654
+    phobert_ft_bilstm seed 1 epoch 2: val macro-F1 0.7766
+    phobert_ft_bilstm seed 1 epoch 3: val macro-F1 0.7798
+    phobert_ft_bilstm seed 1 epoch 4: val macro-F1 0.7774
+  phobert_ft_bilstm seed 1: macro-F1 0.7154 acc 0.8546 (3 epoch, 586s)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9495.64it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: vinai/phobert-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    phobert_ft_bilstm seed 2 epoch 1: val macro-F1 0.7535
+    phobert_ft_bilstm seed 2 epoch 2: val macro-F1 0.7447
+    phobert_ft_bilstm seed 2 epoch 3: val macro-F1 0.8071
+    phobert_ft_bilstm seed 2 epoch 4: val macro-F1 0.7847
+  phobert_ft_bilstm seed 2: macro-F1 0.7402 acc 0.8537 (3 epoch, 582s)
+Xong: /home/user/mis-prj/output/models/results_test.csv
