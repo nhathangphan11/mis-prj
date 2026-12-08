@@ -1,14 +1,19 @@
-"""Mô hình phân tích cảm xúc theo khía cạnh (ABSA) – thang 5 mức – so sánh 3 mô hình.
+"""Mô hình phân tích cảm xúc theo khía cạnh (ABSA) – thang 5 mức – so sánh 4 mô hình.
 
   - bilstm         : nhúng từ học từ đầu (từ đã tách bằng pyvi) -> BiLSTM 2 lớp -> pooling trung bình
                      -> 1 bộ phân loại / khía cạnh. Không dùng mô hình tiền huấn luyện.
   - phobert_bilstm : giống trên nhưng đầu vào là nhúng ngữ cảnh của PhoBERT (đóng băng) thay cho nhúng từ.
-  - phobert_ft     : tinh chỉnh toàn bộ PhoBERT, đầu vào cặp câu "khía cạnh </s> vế", phân loại 5 mức.
+  - phobert_ft     : tinh chỉnh toàn bộ PhoBERT, đầu vào cặp câu "khía cạnh </s> vế", phân loại 5 mức
+                     từ token <s>.
+  - phobert_ft_bilstm : như phobert_ft nhưng thay đầu phân loại bằng BiLSTM 2 lớp chạy trên toàn bộ token
+                     của PhoBERT (cùng được tinh chỉnh) -> pooling trung bình -> phân loại 5 mức.
 
 Đơn vị là VẾ (mệnh đề); nhãn theo cặp (vế, khía cạnh), 8 khía cạnh. Hai mô hình BiLSTM dùng chung kiến trúc,
 siêu tham số và cách huấn luyện, chỉ khác lớp nhúng – nên hiệu số giữa chúng là đóng góp của PhoBERT.
 
 Chạy:  python src/absa_models.py --eval-set dev --seeds 5 --ft-seeds 3
+Chỉ chạy thêm 1 mô hình và giữ kết quả cũ:
+       python src/absa_models.py --eval-set test --models "" --ft-models phobert_ft_bilstm --append
 """
 from __future__ import annotations
 
@@ -285,11 +290,39 @@ def cap_phobert(mau):
     return out
 
 
-def huan_luyen_phobert_ft(train, val, ev, seed, epochs=4, lr=2e-5, bs=16, tra_model=False):
+class PhoBERTBiLSTM(nn.Module):
+    """PhoBERT (tinh chỉnh) -> BiLSTM 2 lớp trên mọi token -> pooling trung bình có mặt nạ -> 5 lớp."""
+
+    def __init__(self, hidden=256, dropout=0.3):
+        super().__init__()
+        from transformers import AutoModel
+        self.enc = AutoModel.from_pretrained(PHOBERT)
+        self.lstm = nn.LSTM(self.enc.config.hidden_size, hidden, num_layers=2, bidirectional=True,
+                            batch_first=True, dropout=dropout)
+        self.drop = nn.Dropout(dropout)
+        self.head = nn.Linear(2 * hidden, K)
+
+    def forward(self, input_ids, attention_mask):
+        h = self.enc(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+        dai = attention_mask.sum(1).cpu()
+        goi = nn.utils.rnn.pack_padded_sequence(h, dai, batch_first=True, enforce_sorted=False)
+        o, _ = self.lstm(goi)
+        o, _ = nn.utils.rnn.pad_packed_sequence(o, batch_first=True, total_length=h.size(1))
+        m = attention_mask.unsqueeze(-1).to(o.dtype)
+        return self.head(self.drop((o * m).sum(1) / m.sum(1)))
+
+
+def huan_luyen_phobert_ft(train, val, ev, seed, epochs=4, lr=2e-5, bs=16, tra_model=False, bilstm=False,
+                          lr_dau=1e-3):
+    """bilstm=False: PhoBERT tinh chỉnh (phân loại từ <s>); bilstm=True: PhoBERT tinh chỉnh + BiLSTM.
+    lr áp cho PhoBERT; lr_dau áp cho BiLSTM + lớp phân loại (khởi tạo ngẫu nhiên nên cần lr lớn hơn)."""
     from transformers import AutoModelForSequenceClassification, get_linear_schedule_with_warmup
     tok, _, _ = phobert()
     dat_seed(seed)
-    model = AutoModelForSequenceClassification.from_pretrained(PHOBERT, num_labels=K)
+    ten = "phobert_ft_bilstm" if bilstm else "phobert_ft"
+    model = PhoBERTBiLSTM() if bilstm else AutoModelForSequenceClassification.from_pretrained(PHOBERT, num_labels=K)
+    logit = (lambda ids, att: model(ids, att)) if bilstm else \
+        (lambda ids, att: model(input_ids=ids, attention_mask=att).logits)
     tr, va, te = cap_phobert(train), cap_phobert(val), cap_phobert(ev)
 
     def batches(data, shuffle):
@@ -306,20 +339,25 @@ def huan_luyen_phobert_ft(train, val, ev, seed, epochs=4, lr=2e-5, bs=16, tra_mo
         model.eval(); yt, yp, ids_ = [], [], []
         with torch.no_grad():
             for ids, att, y, pid in batches(data, False):
-                yp += model(input_ids=ids, attention_mask=att).logits.argmax(-1).tolist(); yt += y.tolist(); ids_ += pid
+                yp += logit(ids, att).argmax(-1).tolist(); yt += y.tolist(); ids_ += pid
         return yt, yp, ids_
 
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-2)
+    if bilstm:
+        nhom = [{"params": model.enc.parameters(), "lr": lr},
+                {"params": [p for n, p in model.named_parameters() if not n.startswith("enc.")], "lr": lr_dau}]
+    else:
+        nhom = model.parameters()
+    opt = torch.optim.AdamW(nhom, lr=lr, weight_decay=1e-2)
     steps = epochs * math.ceil(len(tr) / bs)
     sch = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
     best, best_state, best_ep = -1, None, 0
     for ep in range(epochs):
         model.train()
         for ids, att, y, _ in batches(tr, True):
-            loss = F.cross_entropy(model(input_ids=ids, attention_mask=att).logits, y)
+            loss = F.cross_entropy(logit(ids, att), y)
             opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sch.step()
         f1 = danh_gia(*pred(va)[:2])["macro_f1"]
-        print(f"    phobert_ft seed {seed} epoch {ep + 1}: val macro-F1 {f1:.4f}", flush=True)
+        print(f"    {ten} seed {seed} epoch {ep + 1}: val macro-F1 {f1:.4f}", flush=True)
         if f1 > best:
             best, best_ep = f1, ep + 1
             best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
@@ -344,6 +382,10 @@ def main():
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--models", default=",".join(CAU_HINH))
     ap.add_argument("--ft-seeds", type=int, default=3, help="số lần chạy PhoBERT tinh chỉnh (0 = bỏ qua)")
+    ap.add_argument("--ft-models", default="phobert_ft,phobert_ft_bilstm",
+                    help="các biến thể PhoBERT tinh chỉnh: phobert_ft, phobert_ft_bilstm")
+    ap.add_argument("--append", action="store_true",
+                    help="giữ kết quả cũ, chỉ thay kết quả của các mô hình chạy lần này")
     args = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -363,6 +405,13 @@ def main():
 
     ket_qua, du_doan_all = [], []
     f_kq = OUT / f"results_{args.eval_set}.csv"; f_dd = OUT / f"predictions_{args.eval_set}.csv"
+    chay = [m for m in args.models.split(",") if m] + \
+        ([m for m in args.ft_models.split(",") if m] if args.ft_seeds else [])
+    if args.append and f_kq.exists():
+        cu_kq, cu_dd = pd.read_csv(f_kq), pd.read_csv(f_dd)
+        ket_qua = cu_kq[~cu_kq.model.isin(chay)].to_dict("records")
+        du_doan_all = cu_dd[~cu_dd.model.isin(chay)].to_dict("records")
+        print(f"  giữ kết quả cũ của: {sorted({r['model'] for r in ket_qua})}")
 
     def ghi(ten, seed, yt, yp, ids, ep, best, t0):
         kq = danh_gia(yt, yp) | {"model": ten, "seed": seed, "epochs": ep, "val_f1": best,
@@ -379,10 +428,11 @@ def main():
             t0 = time.time()
             model, ep, best = huan_luyen(ten, train, val, tv, seed)
             ghi(ten, seed, *du_doan_mau(model, ev), ep, best, t0)
-    for seed in range(args.ft_seeds):
-        t0 = time.time()
-        (yt, yp, ids), ep, best = huan_luyen_phobert_ft(train, val, ev, seed)
-        ghi("phobert_ft", seed, yt, yp, ids, ep, best, t0)
+    for ten in [m for m in args.ft_models.split(",") if m]:
+        for seed in range(args.ft_seeds):
+            t0 = time.time()
+            (yt, yp, ids), ep, best = huan_luyen_phobert_ft(train, val, ev, seed, bilstm=(ten == "phobert_ft_bilstm"))
+            ghi(ten, seed, yt, yp, ids, ep, best, t0)
     print("Xong:", f_kq)
 
 
