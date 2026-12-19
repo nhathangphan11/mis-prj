@@ -1,11 +1,11 @@
-"""Dự đoán cảm xúc 5 mức cho MỌI cặp (vế, khía cạnh) và xuất dữ liệu cho dashboard Tableau.
+"""Dự đoán cảm xúc 5 mức cho MỌI cặp (vế, khía cạnh) và xuất dữ liệu cho dashboard Streamlit.
 
 Mô hình: PhoBERT tinh chỉnh (tốt nhất trong notebook 07), huấn luyện trên train + dev (đều đã có nhãn),
 giữ 15% review làm validation để chọn epoch.
 Cặp đã có nhãn người duyệt / LLM (train, dev, test) dùng NHÃN GÁN; các cặp còn lại dùng NHÃN DỰ ĐOÁN.
 Cặp gán "Sai khía cạnh" / "Bỏ qua" bị loại khỏi dữ liệu cảm xúc.
 
-Chạy:  python src/predict_all.py            -> output/tableau/*.csv
+Chạy:  python src/predict_all.py            -> output/dashboard/*.csv
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import absa_models as am
 
 ROOT = am.ROOT
-OUT = ROOT / "output" / "tableau"
+OUT = ROOT / "output" / "dashboard"
 NHAN = {v: k for k, v in am.NHAN.items()}            # 0..4 -> tên nhãn
 DIEM = {0: -2, 1: -1, 2: 0, 3: 1, 4: 2}
 CUC = {0: "Tiêu cực", 1: "Tiêu cực", 2: "Trung tính", 3: "Tích cực", 4: "Tích cực"}

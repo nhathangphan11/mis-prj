@@ -1,7 +1,7 @@
 """Dashboard Streamlit – cảm nhận khách lưu trú Đà Nẵng theo khía cạnh.
 
 Chạy:  streamlit run dashboard/app.py
-Dữ liệu: output/tableau/*.csv (do src/predict_all.py tạo).
+Dữ liệu: output/dashboard/*.csv (do src/predict_all.py tạo).
 """
 import html
 import unicodedata
@@ -14,7 +14,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 GOC = Path(__file__).resolve().parents[1]
-DL = GOC / "output" / "tableau"
+DL = GOC / "output" / "dashboard"
 
 st.set_page_config(page_title="Cảm nhận khách lưu trú Đà Nẵng", page_icon="🏨", layout="wide")
 

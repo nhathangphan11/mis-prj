@@ -215,7 +215,7 @@ Số liệu lấy từ kết quả notebook ngày 15/11/2026.
   - `compass/crawler-google-places`: lấy danh sách địa điểm.
   - `compass/google-maps-reviews-scraper`: lấy review, tính phí 0,6 USD/1.000 review.
 - **pandas, matplotlib, scipy:** xử lý bảng, vẽ biểu đồ, kiểm định thống kê. Mọi bước viết thành notebook có `random_state = 42`, chạy lại cho cùng kết quả (**tính tái lập**).
-- **Tableau:** công cụ dựng dashboard cuối cùng.
+- **Streamlit:** công cụ dựng dashboard cuối cùng (`dashboard/app.py`).
 
 ---
 

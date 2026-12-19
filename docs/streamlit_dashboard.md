@@ -1,6 +1,6 @@
 # Dashboard Streamlit – Cảm nhận khách lưu trú Đà Nẵng theo khía cạnh
 
-Ứng dụng web nằm ở `dashboard/app.py`. Dữ liệu lấy từ `output/tableau/*.csv`: các cặp (vế, khía cạnh) có cảm xúc, thông tin cơ sở và review, do `src/predict_all.py` tạo.
+Ứng dụng web nằm ở `dashboard/app.py`. Dữ liệu lấy từ `output/dashboard/*.csv`: các cặp (vế, khía cạnh) có cảm xúc, thông tin cơ sở và review, do `src/predict_all.py` tạo.
 
 ## 1. Chạy trên máy
 
