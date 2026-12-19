@@ -169,7 +169,6 @@ with st.sidebar:
     st.markdown("### 🔎 Bộ lọc")
     pk = st.multiselect("Phân khúc", sorted(co_so.phan_khuc.unique()), placeholder="Tất cả")
     kv = st.multiselect("Khu vực", sorted(co_so.khu_vuc.unique()), placeholder="Tất cả")
-    nguon = st.radio("Nguồn nhãn", ["Tất cả", "Chỉ nhãn gán tay", "Chỉ mô hình dự đoán"])
     nam_min, nam_max = int(d_all.nam.min()), int(d_all.nam.max())
     nam = st.slider("Năm review", nam_min, nam_max, (nam_min, nam_max))
     st.divider()
@@ -183,10 +182,6 @@ if pk:
     d = d[d.phan_khuc.isin(pk)]
 if kv:
     d = d[d.khu_vuc.isin(kv)]
-if nguon == "Chỉ nhãn gán tay":
-    d = d[d.nguon_nhan.str.startswith("Gán nhãn")]
-elif nguon == "Chỉ mô hình dự đoán":
-    d = d[d.nguon_nhan.eq("Mô hình dự đoán")]
 d = d[d.nam.between(*nam)]
 
 ty_le_md = d.nguon_nhan.eq("Mô hình dự đoán").mean() if len(d) else 0
@@ -204,11 +199,16 @@ if d.empty:
     st.warning("Không có dữ liệu với bộ lọc hiện tại.")
     st.stop()
 
-tab1, tab2, tab3, tab_ss, tab4 = st.tabs(["📊 Tổng quan", "🗂️ Phân khúc & khu vực", "🏨 Cơ sở lưu trú",
-                                       "⚖️ So sánh cơ sở", "💬 Trích dẫn review"])
+# Tab "Tổng quan" và "Phân khúc & khu vực" đang ẩn; đổi thành True để hiện lại.
+HIEN_TONG_QUAN = False
+TEN_TAB = ["🏨 Cơ sở lưu trú", "⚖️ So sánh cơ sở", "💬 Trích dẫn review"]
+if HIEN_TONG_QUAN:
+    tab1, tab2, tab3, tab_ss, tab4 = st.tabs(["📊 Tổng quan", "🗂️ Phân khúc & khu vực"] + TEN_TAB)
+else:
+    tab3, tab_ss, tab4 = st.tabs(TEN_TAB)
 
 # ---------------------------------------------------------------- 1. tổng quan
-with tab1:
+def tab_tong_quan():
     dr = d.tc.mean() - d.tieu.mean()
     kpi([("Cơ sở lưu trú", f"{d.placeId.nunique():,}", "có lượt nhắc khía cạnh", "#1b64be", ""),
          ("Review", f"{d.review_id.nunique():,}", "có nhắc ít nhất 1 khía cạnh", "#3d8be0", ""),
@@ -258,7 +258,7 @@ with tab1:
     ve(k, bo_cuc(fig, 340))
 
 # ---------------------------------------------------------------- 2. phân khúc & khu vực
-with tab2:
+def tab_phan_khuc():
     ve(the("Phân khúc × khía cạnh", "Điểm ròng; ô trống = dưới 5 lượt nhắc"), heatmap(d, "phan_khuc"))
     ve(the("Khu vực × khía cạnh", "Điểm ròng; ô trống = dưới 5 lượt nhắc"), heatmap(d, "khu_vuc"))
 
@@ -597,6 +597,11 @@ def tab_co_so():
     c2.markdown(f'<div class="qbox">{trich(che.head(30), "#b2302f")}</div>', unsafe_allow_html=True)
 
 
+if HIEN_TONG_QUAN:
+    with tab1:
+        tab_tong_quan()
+    with tab2:
+        tab_phan_khuc()
 with tab3:
     tab_co_so()
 
