@@ -518,8 +518,7 @@ def tab_co_so():
         with k:
             kpi([("Google", f"{info.totalScore:.1f}" if pd.notna(info.totalScore) else "–",
                   f"{int(info.reviewsCount):,} đánh giá" if pd.notna(info.reviewsCount) else "", "#f2a600", ""),
-                 ("Điểm ròng", pct(drc), f"{dc.tc.mean():.0%} khen · {dc.tieu.mean():.0%} chê",
-                  mau_diem(drc) if pd.notna(drc) else "#c8c8c8", CHU_THICH_DR),
+                 ("Lượt nhắc", f"{len(dc):,}", "khía cạnh", "#84b9f3", ""),
                  ("Hạng", f"#{hang_pk}" if hang_pk else "–",
                   f"/ {len(tong_pk)} {info.phan_khuc.lower()}", "#1b64be", "Hạng trong phân khúc theo điểm ròng chung")],
                 w=90, nho=True)
@@ -570,17 +569,17 @@ def tab_co_so():
             k.info("Lượt nhắc của cơ sở này nằm gọn trong 1 kỳ" + (f" ({nam_cs.nam.iloc[0]})" if len(nam_cs) else "")
                    + " – chưa đủ để xem diễn biến theo thời gian.")
 
-    so = dt[["title", "km", "totalScore", "so_luot", "diem_rong"]].copy()
+    so = dt[["title", "km", "totalScore", "so_luot"]].copy()
     for c in MAU_KC:
         so[c] = mt.reindex(dt.placeId)[c].values
     so["title"] = ["▶ " + so.title.iloc[0]] + so.title.iloc[1:].tolist()
-    kieu = (bang_mau(so, ["diem_rong"] + list(MAU_KC), {"km": "{:.1f}", "totalScore": "{:.1f}"})
+    kieu = (bang_mau(so, list(MAU_KC), {"km": "{:.1f}", "totalScore": "{:.1f}"})
             .apply(lambda r: ["font-weight: 700" if r.name == so.index[0] else "" for _ in r], axis=1))
     the("📍 So với 5 đối thủ gần nhất cùng phân khúc",
         f"Khoảng cách theo đường chim bay · ô trống = dưới {TOI_THIEU_KC} lượt nhắc").dataframe(
         kieu, hide_index=True, use_container_width=True, column_config={
             "title": st.column_config.TextColumn("Cơ sở", width="medium", pinned=True), "km": "Cách (km)", "totalScore": "Google",
-            "so_luot": "Lượt nhắc", "diem_rong": "Điểm ròng chung"})
+            "so_luot": "Lượt nhắc"})
 
     # câu trích
     k = the("🗣️ Khách nói gì", "Câu mới nhất trước · chọn khía cạnh để lọc")
@@ -647,8 +646,7 @@ def tab_so_sanh():
             with kk:
                 kpi([("Google", f"{r.totalScore:.1f}" if pd.notna(r.totalScore) else "–",
                       f"{int(r.reviewsCount):,} đánh giá" if pd.notna(r.reviewsCount) else "", "#f2a600", ""),
-                     ("Điểm ròng", pct(dr), f"{r.tc:.0%} khen · {r.tieu:.0%} chê", mau_diem(dr), CHU_THICH_DR),
-                     ("Lượt nhắc", f"{int(r.so_luot):,}", "khía cạnh", "#84b9f3", "")], w=72, nho=True)
+                     ("Lượt nhắc", f"{int(r.so_luot):,}", "khía cạnh", "#84b9f3", "")], w=100, nho=True)
                 st.link_button("📍 Google Maps", r.url, use_container_width=True)
 
     # ---- kết luận nhanh
@@ -661,8 +659,6 @@ def tab_so_sanh():
                 hon.append(f"{kc} ({h.get(pid):+.0%})")
         y.append(f'<span style="color:{mau[pid]}">●</span> <b>{html.escape(ten_cs[pid])}</b> '
                  + (f"dẫn đầu ở: {', '.join(hon)}." if hon else "không dẫn đầu rõ rệt ở khía cạnh nào (chênh &lt; 5 điểm %)."))
-    tot = tt.diem_rong.idxmax()
-    y.append(f"🏆 <b>Điểm ròng chung cao nhất</b>: {html.escape(ten_cs[tot])} ({tt.diem_rong.max():+.0%}).")
     thieu = [kc for kc, h in bang.iterrows() if h.notna().sum() < 2]
     if thieu:
         y.append(f"ℹ️ Chưa đủ dữ liệu để so sánh (cần ≥ {TOI_THIEU_KC} lượt nhắc ở ít nhất 2 cơ sở): {', '.join(thieu)}.")
