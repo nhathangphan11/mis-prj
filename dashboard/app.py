@@ -635,20 +635,6 @@ def tab_so_sanh():
     the("Bảng so sánh", "Điểm ròng (số lượt nhắc) · in đậm = cao nhất").dataframe(
         so.style.apply(to_dam, axis=1), hide_index=True, use_container_width=True, height=38 + 35 * len(so))
 
-    # ---- diễn biến theo năm
-    tn = tong_hop(dd, ["placeId", "nam"])
-    tn = tn[tn.so_luot >= 5]
-    if tn.nam.nunique() >= 2:
-        fig = go.Figure()
-        for pid in chon:
-            x = tn[tn.placeId == pid]
-            fig.add_scatter(x=x.nam, y=x.diem_rong, mode="lines+markers", name=ten_cs[pid][:35],
-                            line=dict(color=mau[pid], width=2.5), marker_size=8, customdata=x.so_luot,
-                            hovertemplate="%{x}: %{y:+.0%} (%{customdata} lượt)<extra></extra>")
-        fig.update_layout(yaxis=dict(tickformat="+.0%", range=[-1.1, 1.15], title=None),
-                          xaxis=dict(dtick=1, title=None), hovermode="x unified")
-        ve(the("Điểm ròng theo năm", "Chỉ hiện năm có ≥ 5 lượt nhắc"), bo_cuc(fig, 320))
-
     # ---- câu khách nói
     k = the("🗣️ Khách nói gì về từng nơi", "Câu mới nhất trước · chọn khía cạnh để so cùng một tiêu chí")
     loc_kc = k.segmented_control("Khía cạnh", ["Tất cả"] + list(MAU_KC), default="Tất cả",

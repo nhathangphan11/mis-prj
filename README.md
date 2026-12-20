@@ -14,7 +14,7 @@ streamlit run dashboard/app.py
 
 | Tab | Dùng để |
 |---|---|
-| 🏨 Cơ sở lưu trú | Tìm theo tên; xếp hạng theo các khía cạnh bạn quan tâm; hồ sơ từng cơ sở gồm nhận định tự động, bản đồ, so sánh với đối thủ gần nhất và câu khách viết |
+| 🏨 Cơ sở lưu trú | Tìm theo tên; xếp hạng theo các khía cạnh bạn quan tâm; hồ sơ từng cơ sở gồm bản đồ, so sánh với trung bình phân khúc, so sánh với đối thủ gần nhất và câu khách viết |
 | ⚖️ So sánh cơ sở | Đặt 2–3 cơ sở cạnh nhau theo từng khía cạnh |
 | 💬 Trích dẫn review | Tìm câu khách viết theo khía cạnh, nhãn cảm xúc, từ khóa |
 
