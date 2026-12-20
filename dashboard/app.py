@@ -760,8 +760,8 @@ with tab4:
         q = q[q.ve.str.contains(tu, case=False, na=False, regex=False)]
     k.caption(f"{len(q):,} vế câu")
     k.dataframe(q.sort_values("ngay", ascending=False)[
-                    ["ve", "khia_canh", "nhan", "title", "phan_khuc", "ngay", "nguon_nhan"]],
+                    ["ve", "khia_canh", "nhan", "title", "phan_khuc", "ngay"]],
                 hide_index=True, use_container_width=True, height=560, column_config={
                     "ve": st.column_config.TextColumn("Vế câu", width="large"), "khia_canh": "Khía cạnh",
                     "nhan": "Nhãn", "title": "Cơ sở", "phan_khuc": "Phân khúc",
-                    "ngay": st.column_config.DateColumn("Ngày", format="DD/MM/YYYY"), "nguon_nhan": "Nguồn nhãn"})
+                    "ngay": st.column_config.DateColumn("Ngày", format="DD/MM/YYYY")})
