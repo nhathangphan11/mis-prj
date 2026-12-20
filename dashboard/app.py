@@ -578,31 +578,8 @@ def tab_so_sanh():
                      ("Lượt nhắc", f"{int(r.so_luot):,}", "khía cạnh", "#84b9f3", "")], w=100, nho=True)
                 st.link_button("📍 Google Maps", r.url, use_container_width=True)
 
-    # ---- kết luận nhanh
+    # ---- bảng theo khía cạnh (bang = điểm ròng các ô đủ dữ liệu, dùng để in đậm ô cao nhất)
     bang = tk[tk.du].pivot(index="khia_canh", columns="placeId", values="diem_rong").reindex(list(MAU_KC))
-    y = []
-    for pid in chon:
-        hon = []
-        for kc, h in bang.iterrows():
-            if h.notna().sum() >= 2 and pd.notna(h.get(pid)) and h.get(pid) == h.max() and (h.max() - h.drop(pid).max()) >= 0.05:
-                hon.append(f"{kc} ({h.get(pid):+.0%})")
-        y.append(f'<span style="color:{mau[pid]}">●</span> <b>{html.escape(ten_cs[pid])}</b> '
-                 + (f"dẫn đầu ở: {', '.join(hon)}." if hon else "không dẫn đầu rõ rệt ở khía cạnh nào (chênh &lt; 5 điểm %)."))
-    thieu = [kc for kc, h in bang.iterrows() if h.notna().sum() < 2]
-    if thieu:
-        y.append(f"ℹ️ Chưa đủ dữ liệu để so sánh (cần ≥ {TOI_THIEU_KC} lượt nhắc ở ít nhất 2 cơ sở): {', '.join(thieu)}.")
-    if (tt.so_luot < 20).any():
-        y.append("⚠️ Có cơ sở dưới 20 lượt nhắc – chênh lệch có thể do ngẫu nhiên.")
-    for pid in chon:
-        quy = dd[dd.placeId == pid].ngay.dt.to_period("Q").value_counts()
-        n = int(tt.loc[pid].so_luot)
-        if n >= 20 and len(quy) and quy.iloc[0] / n >= 0.6:
-            y.append(f"⏱️ {html.escape(ten_cs[pid])}: {quy.iloc[0] / n:.0%} lượt nhắc dồn vào "
-                     f"{str(quy.index[0]).replace('Q', ' Q')} – review tập trung trong thời gian ngắn, nên đối chiếu thêm.")
-    the("💡 Kết luận nhanh", "Chỉ tính khía cạnh có đủ dữ liệu; “dẫn đầu” = cao nhất và hơn cơ sở xếp sau ≥ 5 điểm %").markdown(
-        '<div class="insight">' + "".join(f"<p>{x}</p>" for x in y) + "</div>", unsafe_allow_html=True)
-
-    # ---- bảng theo khía cạnh
     so = pd.DataFrame(index=list(MAU_KC))
     for pid in chon:
         x = tk[tk.placeId == pid].set_index("khia_canh").reindex(list(MAU_KC))
