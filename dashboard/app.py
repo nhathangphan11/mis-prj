@@ -602,20 +602,7 @@ def tab_so_sanh():
     the("💡 Kết luận nhanh", "Chỉ tính khía cạnh có đủ dữ liệu; “dẫn đầu” = cao nhất và hơn cơ sở xếp sau ≥ 5 điểm %").markdown(
         '<div class="insight">' + "".join(f"<p>{x}</p>" for x in y) + "</div>", unsafe_allow_html=True)
 
-    # ---- biểu đồ và bảng theo khía cạnh
-    fig = go.Figure()
-    for pid in chon:
-        x = tk[tk.placeId == pid].set_index("khia_canh").reindex(list(MAU_KC))
-        fig.add_bar(y=list(MAU_KC), x=x.diem_rong, orientation="h", name=ten_cs[pid][:35], marker_color=mau[pid],
-                    marker_opacity=[1 if du is True else 0.3 for du in x.du], customdata=x.so_luot.fillna(0),
-                    text=[pct(v) for v in x.diem_rong], textposition="outside", cliponaxis=False,
-                    hovertemplate="%{y} · " + ten_cs[pid][:30].replace("%", "") + ": %{x:+.0%} (%{customdata} lượt nhắc)<extra></extra>")
-    fig.update_layout(barmode="group", bargap=0.25, bargroupgap=0.05,
-                      xaxis=dict(tickformat="+.0%", range=[-1.15, 1.35], title=None),
-                      yaxis=dict(autorange="reversed", title=None))
-    ve(the("Điểm ròng theo khía cạnh", f"Cột mờ = dưới {TOI_THIEU_KC} lượt nhắc, kém tin cậy"),
-       bo_cuc(fig, 100 + 56 * len(MAU_KC)))
-
+    # ---- bảng theo khía cạnh
     so = pd.DataFrame(index=list(MAU_KC))
     for pid in chon:
         x = tk[tk.placeId == pid].set_index("khia_canh").reindex(list(MAU_KC))
