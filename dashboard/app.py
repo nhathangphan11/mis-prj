@@ -383,6 +383,7 @@ def tab_co_so():
     t = t.sort_values(["phu_hop", "so_luot"], ascending=False).reset_index(drop=True)
     t["hang"] = np.arange(1, len(t) + 1)
     t["muc"] = t.phu_hop.map(muc_diem)
+    t_du = t.copy()          # bảng đầy đủ trước khi lọc theo tên – dùng để xếp hạng trong phân khúc
 
     an_bot = 0
     if tu_khoa.strip():
@@ -436,55 +437,13 @@ def tab_co_so():
     d_pk = d[d.phan_khuc == info.phan_khuc]
     tong_pk = tong[(tong.phan_khuc == info.phan_khuc) & (tong.so_luot >= TOI_THIEU)].sort_values("diem_rong",
                                                                                                 ascending=False)
-    drc = dc.tc.mean() - dc.tieu.mean()
-    hang_pk = (tong_pk.placeId.tolist().index(info.placeId) + 1) if info.placeId in set(tong_pk.placeId) else None
+    # hạng trong phân khúc = thứ tự theo điểm phù hợp (cùng khía cạnh & ngưỡng đã chọn ở bảng trên)
+    xh_pk = t_du[t_du.phan_khuc == info.phan_khuc].placeId.tolist()
+    hang_pk = xh_pk.index(info.placeId) + 1 if info.placeId in xh_pk else None
 
     tc = tong_hop(dc, "khia_canh")
     ss = tong_hop(d_pk, "khia_canh")[["khia_canh", "diem_rong"]]
     tc = tc.merge(ss, on="khia_canh", suffixes=("", "_pk"))
-    tc["chenh"] = tc.diem_rong - tc.diem_rong_pk
-    tc_du = tc[tc.so_luot >= TOI_THIEU]
-
-    # nhận định tự động
-    y = []
-    manh = tc_du[tc_du.chenh >= 0.10].sort_values("chenh", ascending=False).head(3)
-    yeu = tc_du[(tc_du.chenh <= -0.10) | (tc_du.diem_rong < 0)].sort_values("chenh").head(3)
-    if len(manh):
-        y.append("✅ <b>Điểm mạnh</b> (cao hơn TB phân khúc): " + ", ".join(
-            f"{r.khia_canh} {r.diem_rong:+.0%} <span class='up'>(+{r.chenh * 100:.0f} điểm)</span>" for r in manh.itertuples()))
-    if len(yeu):
-        y.append("⚠️ <b>Cần cải thiện</b> (thấp hơn TB phân khúc): " + ", ".join(
-            f"{r.khia_canh} {r.diem_rong:+.0%} <span class='down'>({r.chenh * 100:+.0f} điểm)</span>" for r in yeu.itertuples()))
-    if not len(manh) and not len(yeu) and len(tc_du):
-        y.append("➖ Các khía cạnh đều xấp xỉ trung bình phân khúc (chênh dưới 10 điểm %).")
-    am = dc[dc.diem_cam_xuc < 0]
-    if len(am) >= 3:
-        top = am.khia_canh.value_counts()
-        y.append(f"💬 <b>Phàn nàn nhiều nhất</b>: {top.index[0]} – {top.iloc[0]}/{len(am)} lượt chê "
-                 f"({top.iloc[0] / len(am):.0%})" + (f", tiếp theo là {top.index[1]} ({top.iloc[1]})" if len(top) > 1 else "") + ".")
-    moc = d.ngay.max() - pd.DateOffset(months=12)
-    gan, cu = dc[dc.ngay >= moc], dc[dc.ngay < moc]
-    if len(gan) >= 10 and len(cu) >= 10:
-        a, b = gan.tc.mean() - gan.tieu.mean(), cu.tc.mean() - cu.tieu.mean()
-        xu = "📈 tăng" if a - b >= 0.05 else ("📉 giảm" if a - b <= -0.05 else "➡️ ổn định")
-        y.append(f"<b>Xu hướng 12 tháng gần nhất</b>: {xu} – điểm ròng {a:+.0%} ({len(gan)} lượt) "
-                 f"so với {b:+.0%} trước đó ({len(cu)} lượt).")
-    elif len(gan) < 10:
-        y.append(f"🕒 Chỉ có {len(gan)} lượt nhắc trong 12 tháng gần nhất – dữ liệu gần đây còn ít.")
-    if hang_pk and pd.notna(info.totalScore) and len(tong_pk) >= 5:
-        pg = (tong_pk.totalScore < info.totalScore).mean()
-        pr = (tong_pk.diem_rong < drc).mean()
-        if pg - pr >= 0.3:
-            y.append("🔎 Điểm Google xếp khá cao trong phân khúc nhưng cảm xúc trong review thấp hơn – "
-                     "nên đọc kỹ các câu chê bên dưới.")
-        elif pr - pg >= 0.3:
-            y.append("💎 Cảm xúc trong review tốt hơn so với thứ hạng điểm Google – có thể là lựa chọn bị đánh giá thấp.")
-    quy = dc.ngay.dt.to_period("Q").value_counts()
-    if len(dc) >= 20 and len(quy) and quy.iloc[0] / len(dc) >= 0.6:
-        y.append(f"⏱️ {quy.iloc[0] / len(dc):.0%} lượt nhắc dồn vào một quý ({str(quy.index[0]).replace('Q', ' Q')}) – "
-                 "review tập trung trong thời gian ngắn, nên xem thêm nguồn khác khi đánh giá.")
-    if len(dc) < 20:
-        y.append(f"ℹ️ Cơ sở chỉ có {len(dc)} lượt nhắc – các nhận định trên mang tính tham khảo.")
 
     # đối thủ gần nhất cùng phân khúc
     dt = tong_pk[tong_pk.placeId != info.placeId].copy()
@@ -501,7 +460,7 @@ def tab_co_so():
         fig.update_traces(marker=dict(opacity=0.85, sizemin=5),
                           hovertemplate="<b>#%{customdata[4]} %{hovertext}</b><br>%{customdata[0]} · %{customdata[1]}"
                                         "<br>Phù hợp %{customdata[2]:+.0%} · %{customdata[3]} lượt nhắc<extra></extra>")
-        fig.update_layout(height=470, margin=dict(l=0, r=0, t=0, b=0), showlegend=False,
+        fig.update_layout(height=560, margin=dict(l=0, r=0, t=0, b=0), showlegend=False,
                           paper_bgcolor="rgba(0,0,0,0)")
         dtt = dt.iloc[1:]
         fig.add_scattermap(lat=dtt.lat, lon=dtt.lng, mode="markers", marker=dict(size=30, color="#1e293b", opacity=0.25),
@@ -520,14 +479,10 @@ def tab_co_so():
                   f"{int(info.reviewsCount):,} đánh giá" if pd.notna(info.reviewsCount) else "", "#f2a600", ""),
                  ("Lượt nhắc", f"{len(dc):,}", "khía cạnh", "#84b9f3", ""),
                  ("Hạng", f"#{hang_pk}" if hang_pk else "–",
-                  f"/ {len(tong_pk)} {info.phan_khuc.lower()}", "#1b64be", "Hạng trong phân khúc theo điểm ròng chung")],
+                  f"/ {len(xh_pk)} {info.phan_khuc.lower()}", "#1b64be",
+                  "Hạng trong phân khúc theo điểm phù hợp, cùng khía cạnh và ngưỡng đã chọn ở bảng xếp hạng")],
                 w=90, nho=True)
             st.link_button("📍 Mở trên Google Maps", info.url, use_container_width=True)
-    with c_tt:
-        the("💡 Nhận định nhanh", f"Tự động rút ra từ {len(dc)} lượt nhắc, so với TB phân khúc {info.phan_khuc}").markdown(
-            '<div class="insight">' + "".join(f"<p>{x}</p>" for x in y) + "</div>", unsafe_allow_html=True)
-
-    c1, c2 = st.columns(2, gap="medium")
     tcv = tc.sort_values("diem_rong_pk")
     fig = go.Figure()
     fig.add_bar(x=tcv.diem_rong, y=tcv.khia_canh, orientation="h", name="Cơ sở này",
@@ -539,35 +494,9 @@ def tab_co_so():
                     marker=dict(symbol="line-ns-open", size=22, color="#191919", line_width=2),
                     hovertemplate="TB phân khúc: %{x:+.0%}<extra></extra>")
     fig.update_layout(bargap=0.35, xaxis=dict(tickformat="+.0%", range=[-1.2, 1.45], title=None), yaxis_title=None)
-    with c1:
+    with c_tt:
         ve(the("So với trung bình phân khúc",
-               f"Cột = cơ sở này, vạch đen = TB {info.phan_khuc}; cột mờ = dưới {TOI_THIEU} lượt nhắc"), bo_cuc(fig, 340))
-
-    # ít năm dữ liệu → xem theo quý cho chi tiết hơn
-    theo_quy = dc.nam.nunique() < 3
-    dcq = dc.assign(ky=dc.ngay.dt.to_period("Q").astype(str).str.replace("Q", " Q") if theo_quy else dc.nam.astype(str))
-    nam_cs = tong_hop(dcq, "ky").rename(columns={"ky": "nam"})
-    nam_cs = nam_cs[nam_cs.so_luot >= 3]
-    fig = go.Figure()
-    fig.add_bar(x=nam_cs.nam, y=nam_cs.so_luot, name="Lượt nhắc", marker_color="#dbe6f4",
-                hovertemplate="%{x}: %{y} lượt nhắc<extra></extra>")
-    fig.add_scatter(x=nam_cs.nam, y=nam_cs.diem_rong, name="Điểm ròng", mode="lines+markers+text",
-                    line=dict(color="#1b64be", width=2.5), marker_size=8, yaxis="y2", cliponaxis=False,
-                    text=[pct(v) for v in nam_cs.diem_rong], textposition="top center",
-                    hovertemplate="%{x}: điểm ròng %{y:+.0%}<extra></extra>")
-    fig.update_layout(yaxis2=dict(tickformat="+.0%", range=[-1.1, 1.3], tickvals=[-1, -0.5, 0, 0.5, 1], title=None,
-                                  overlaying="y", side="left",
-                                  gridcolor="#eef1f5", zerolinecolor="#cbd5e1"),
-                      yaxis=dict(side="right", showgrid=False, title=None, range=[0, nam_cs.so_luot.max() * 2.2]),
-                      xaxis=dict(type="category", title=None), hovermode="x unified")
-    with c2:
-        k = the("Diễn biến theo " + ("quý" if theo_quy else "năm"),
-                "Đường = điểm ròng, cột nhạt = số lượt nhắc (chỉ hiện kỳ có ≥ 3 lượt)")
-        if len(nam_cs) >= 2:
-            ve(k, bo_cuc(fig, 340))
-        else:
-            k.info("Lượt nhắc của cơ sở này nằm gọn trong 1 kỳ" + (f" ({nam_cs.nam.iloc[0]})" if len(nam_cs) else "")
-                   + " – chưa đủ để xem diễn biến theo thời gian.")
+               f"Cột = cơ sở này, vạch đen = TB {info.phan_khuc}; cột mờ = dưới {TOI_THIEU} lượt nhắc"), bo_cuc(fig, 300))
 
     so = dt[["title", "km", "totalScore", "so_luot"]].copy()
     for c in MAU_KC:
