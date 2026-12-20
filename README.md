@@ -1,5 +1,29 @@
 # Dashboard phân tích đánh giá trực tuyến – khách sạn Đà Nẵng
 
+## Dashboard
+
+Ứng dụng Streamlit cho biết khách khen và chê điều gì ở 8 khía cạnh (phòng, vệ sinh, nhân viên, giá cả…) của từng cơ sở lưu trú.
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+streamlit run dashboard/app.py
+```
+
+| Tab | Dùng để |
+|---|---|
+| 🏨 Cơ sở lưu trú | Tìm theo tên; xếp hạng theo các khía cạnh bạn quan tâm; hồ sơ từng cơ sở gồm nhận định tự động, bản đồ, so sánh với đối thủ gần nhất và câu khách viết |
+| ⚖️ So sánh cơ sở | Đặt 2–3 cơ sở cạnh nhau theo từng khía cạnh |
+| 💬 Trích dẫn review | Tìm câu khách viết theo khía cạnh, nhãn cảm xúc, từ khóa |
+
+- Dữ liệu: `output/dashboard/*.csv`, do `src/predict_all.py` tạo.
+- Nhãn: 69% do PhoBERT tinh chỉnh dự đoán (macro-F1 0,72 trên bộ test), phần còn lại gán tay.
+- Hướng dẫn chi tiết và cách đưa lên web: [docs/streamlit_dashboard.md](docs/streamlit_dashboard.md).
+
+## Cấu trúc thư mục
+
 ```
 mis-prj/
 ├── data/
@@ -30,11 +54,11 @@ mis-prj/
 │   └── 07_absa_models.ipynb            # so sánh 7 mô hình (BiLSTM, PhoBERT, XLM-R, trọng số lớp…), chọn trên dev
 ├── src/
 │   ├── absa_models.py                  # huấn luyện mô hình: python3 src/absa_models.py --eval-set dev|test
-│   └── predict_all.py                  # dự đoán toàn bộ cặp → output/dashboard/ (dữ liệu dashboard)
+│   └── predict_all.py                  # dự đoán toàn bộ cặp → output/dashboard/
 ├── dashboard/
-│   └── app.py                          # DASHBOARD CHÍNH (Streamlit): streamlit run dashboard/app.py
+│   └── app.py                          # dashboard Streamlit
 ├── docs/
-│   └── streamlit_dashboard.md          # hướng dẫn chạy / đưa dashboard Streamlit lên web
+│   └── streamlit_dashboard.md          # hướng dẫn dashboard
 └── output/
     ├── apify/                          # đầu vào để crawl review
     │   ├── apify_input_test.json       #   chạy thử 3 cơ sở
@@ -47,7 +71,7 @@ mis-prj/
     │   ├── hotel_sample_final.csv      #   mẫu sau thay thế – DÙNG CHO CÁC BƯỚC SAU (notebook 02)
     │   └── replacements.csv            #   nhật ký thay thế cơ sở (đưa vào báo cáo)
     ├── models/                         # kết quả mô hình: results_<bộ>.csv, predictions_<bộ>.csv, log
-    ├── dashboard/                      # dữ liệu dashboard Streamlit (fact + dim CSV)
+    ├── dashboard/                      # dữ liệu dashboard (fact + dim CSV)
     └── figures/                        # biểu đồ cho báo cáo
 ```
 
